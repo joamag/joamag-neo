@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [1.7.0] - 2026-12-11
+
+### Added
+
 * Experience page listing every role, with the details shown on click
 
 ### Changed
