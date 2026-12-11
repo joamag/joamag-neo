@@ -4,7 +4,7 @@
 {%- set resume = config.conf("RESUME")|default("resume.joao.me", True) -%}
 # {{ name }}
 
-> Old school software engineer and technology enthusiast. Co-founder and Chief Executive Officer at Hive Solutions, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.
+> Old school software engineer and technology enthusiast. Partner at Hive Solutions and Frontdoor, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.
 
 ## Pages
 

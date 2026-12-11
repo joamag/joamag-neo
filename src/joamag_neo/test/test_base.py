@@ -103,12 +103,22 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             self.index.find(
                 'name="description" content="Old school software engineer '
-                "and technology enthusiast. Co-founder and Chief Executive "
-                "Officer at Hive Solutions"
+                "and technology enthusiast. Partner at Hive Solutions and "
+                "Frontdoor, previously Co-founder and Chief Technology Officer"
             ),
             -1,
         )
+        self.assertEqual(self.index.find("Kraken"), -1)
         self.assertEqual(self.index.find("Amplemarket"), -1)
+
+    def test_index_experience(self):
+        self.assertNotEqual(self.index.find('href="https://www.hive.pt"'), -1)
+        self.assertNotEqual(self.index.find('href="https://frontdoorhq.com"'), -1)
+        self.assertEqual(self.index.find('href="https://www.kraken.com"'), -1)
+        self.assertEqual(
+            self.index.find("Previously Senior Engineering Manager at"), -1
+        )
+        self.assertEqual(self.index.find("Chief Executive Officer"), -1)
 
     def test_index_schema(self):
         match = re.search(
@@ -119,7 +129,7 @@ class BaseTest(unittest.TestCase):
         schema = json.loads(match.group(1))
         self.assertEqual(schema["@type"], "Person")
         self.assertEqual(schema["name"], "João Magalhães")
-        self.assertEqual(schema["jobTitle"], "Co-founder and Chief Executive Officer")
+        self.assertEqual(schema["jobTitle"], "Partner")
         self.assertEqual(schema["worksFor"]["name"], "Hive Solutions")
         self.assertEqual(schema["address"]["addressCountry"], "PT")
         self.assertEqual(len(schema["sameAs"]), 6)
@@ -225,6 +235,8 @@ class BaseTest(unittest.TestCase):
             result.find("[Boytacean](https://github.com/joamag/boytacean)"), -1
         )
         self.assertNotEqual(result.find("joao@joao.me"), -1)
+        self.assertEqual(result.find("Kraken"), -1)
+        self.assertEqual(result.find("Chief Executive Officer"), -1)
         self.assertEqual(result.find("Amplemarket"), -1)
 
     def test_llms_route(self):

@@ -16,7 +16,7 @@
         <h1>{{ name }}</h1>
         <p>
             Old school software engineer and technology enthusiast.<br/>
-            Co-founder and Chief Executive Officer at <a class="simple" href="https://www.hive.pt" target="_blank" rel="noopener">Hive Solutions</a>.<br/>
+            Partner at <a class="simple" href="https://www.hive.pt" target="_blank" rel="noopener">Hive Solutions</a> and <a class="simple" href="https://frontdoorhq.com" target="_blank" rel="noopener">Frontdoor</a>.<br/>
             Previously Co-founder and Chief Technology Officer at <a class="simple" href="https://www.platforme.com" target="_blank" rel="noopener">Platforme</a>.<br/>
             Creator of <a class="simple" href="https://github.com/hivesolutions/appier" target="_blank" rel="noopener">Appier</a>,
             <a class="simple" href="https://github.com/hivesolutions/netius" target="_blank" rel="noopener">Netius</a> and

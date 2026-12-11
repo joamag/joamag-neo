@@ -2,7 +2,7 @@
 {% set name = config.conf("NAME")|default("João Magalhães", True) %}
 {% set title = title|default(name, True) %}
 {% set author = author|default(name, True) %}
-{% set description = description|default("Old school software engineer and technology enthusiast. Co-founder and Chief Executive Officer at Hive Solutions, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.", True) %}
+{% set description = description|default("Old school software engineer and technology enthusiast. Partner at Hive Solutions and Frontdoor, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.", True) %}
 {% set keywords = keywords|default("software development,ios development,full stack development,developers", True) %}
 {% set twitter = config.conf("TWITTER")|default("joamag", True) %}
 {% set email = config.conf("EMAIL")|default("joao@joao.me", True) %}
@@ -11,7 +11,7 @@
 {% set linkedin = config.conf("LINKEDIN")|default("joamag", True) %}
 {% set bluesky = config.conf("BLUESKY")|default("joamag.bsky.social", True) %}
 {% set keybase = config.conf("KEYBASE")|default("joamag", True) %}
-{% set job_title = config.conf("JOB_TITLE")|default("Co-founder and Chief Executive Officer", True) %}
+{% set job_title = config.conf("JOB_TITLE")|default("Partner", True) %}
 {% set company = config.conf("COMPANY")|default("Hive Solutions", True) %}
 {% set company_url = config.conf("COMPANY_URL")|default("https://www.hive.pt", True) %}
 {% set analytics_id = config.conf("ANALYTICS_ID")|default("", True) %}

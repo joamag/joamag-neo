@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Bio now covers the partner roles at Hive Solutions and Frontdoor
 
 ### Fixed
 

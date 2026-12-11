@@ -24,7 +24,7 @@ The new website for João Magalhães.
 | **BLUESKY**      | `str`  | `joamag.bsky.social`                                                           | The Bluesky handle.                                            |
 | **KEYBASE**      | `str`  | `joamag`                                                                       | The Keybase handle.                                            |
 | **RESUME**       | `str`  | `resume.joao.me`                                                               | The host that serves the résumé.                               |
-| **JOB_TITLE**    | `str`  | `Co-founder and Chief Executive Officer`                                       | The job title used in the structured data.                     |
+| **JOB_TITLE**    | `str`  | `Partner`                                                                      | The job title used in the structured data.                     |
 | **COMPANY**      | `str`  | `Hive Solutions`                                                               | The company used in the structured data.                       |
 | **COMPANY_URL**  | `str`  | `https://www.hive.pt`                                                          | The company URL used in the structured data.                   |
 | **KNOWS_ABOUT**  | `list` | `["Python", "Rust", "Web Frameworks", "Software Architecture", "Open Source"]` | The areas of expertise used in the structured data.            |
