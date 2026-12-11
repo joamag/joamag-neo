@@ -90,6 +90,24 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find('href="/experience"'), -1)
         self.assertNotEqual(result.find('href="/projects">Projects</a>'), -1)
 
+    def test_index_resume(self):
+        self.assertNotEqual(
+            self.index.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
+        )
+
+        appier.conf_s("RESUME", "resume.joao.me")
+        try:
+            result = self.app.template(
+                "index.html.tpl", mode="simplified narrow center"
+            )
+        finally:
+            appier.conf_r("RESUME")
+
+        self.assertNotEqual(
+            result.find('rel="noopener" href="https://resume.joao.me">'), -1
+        )
+        self.assertEqual(result.find("resume.joao.me/compact"), -1)
+
     def test_index_socials(self):
         self.assertNotEqual(self.index.find('href="https://github.com/joamag"'), -1)
         self.assertNotEqual(
@@ -235,7 +253,7 @@ class BaseTest(unittest.TestCase):
         )
         self.assertNotEqual(result.find('class="simple active" href="/experience"'), -1)
         self.assertNotEqual(
-            result.find('rel="noopener" href="https://resume.joao.me"'), -1
+            result.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
         )
         self.assertEqual(result.count("<details>"), 11)
         self.assertEqual(result.count("<summary>"), 11)
@@ -283,7 +301,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<title>João Magalhães - Blog</title>"), -1)
         self.assertNotEqual(result.find('<section class="blog">'), -1)
         self.assertNotEqual(
-            result.find('rel="noopener" href="https://resume.joao.me"'), -1
+            result.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
         )
         self.assertEqual(result.find("Amplemarket"), -1)
 
@@ -326,6 +344,7 @@ class BaseTest(unittest.TestCase):
             result.find("[Boytacean](https://github.com/joamag/boytacean)"), -1
         )
         self.assertNotEqual(result.find("joao@joao.me"), -1)
+        self.assertNotEqual(result.find("[Résumé](https://resume.joao.me/compact)"), -1)
         self.assertEqual(result.find("Kraken"), -1)
         self.assertEqual(result.find("Chief Executive Officer"), -1)
         self.assertEqual(result.find("Amplemarket"), -1)

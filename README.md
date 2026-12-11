@@ -23,7 +23,7 @@ The new website for João Magalhães.
 | **TWITTER**      | `str`  | `joamag`                                                                       | The X handle.                                                  |
 | **BLUESKY**      | `str`  | `joamag.bsky.social`                                                           | The Bluesky handle.                                            |
 | **KEYBASE**      | `str`  | `joamag`                                                                       | The Keybase handle.                                            |
-| **RESUME**       | `str`  | `resume.joao.me`                                                               | The host that serves the résumé.                               |
+| **RESUME**       | `str`  | `resume.joao.me/compact`                                                       | The address of the résumé linked from the website.             |
 | **JOB_TITLE**    | `str`  | `Partner`                                                                      | The job title used in the structured data.                     |
 | **COMPANY**      | `str`  | `Hive Solutions`                                                               | The company used in the structured data.                       |
 | **COMPANY_URL**  | `str`  | `https://www.hive.pt`                                                          | The company URL used in the structured data.                   |
