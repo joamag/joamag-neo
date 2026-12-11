@@ -9,6 +9,7 @@
 ## Pages
 
 - [About]({{ url_for('base.index', absolute = True) }}): Profile, contacts and links.
+- [Experience]({{ url_for('base.experience', absolute = True) }}): Professional experience, role by role.
 - [Blog]({{ url_for('base.blog', absolute = True) }}): Posts about software, open source and side projects.
 - [Résumé](https://{{ resume }}): Detailed professional experience.
 

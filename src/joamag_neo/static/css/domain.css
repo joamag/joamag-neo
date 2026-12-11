@@ -132,6 +132,109 @@ body.simplified .image-container {
     text-align: center;
 }
 
+body.simplified .links.experience dl > dt {
+    line-height: 22px;
+}
+
+body.simplified .links.experience dl > dd {
+    font-weight: 400;
+    line-height: 22px;
+    padding-bottom: 22px;
+}
+
+body.simplified .links.experience summary {
+    cursor: pointer;
+    display: block;
+    list-style: none;
+}
+
+body.simplified .links.experience summary::-webkit-details-marker {
+    display: none;
+}
+
+body.simplified .links.experience summary .role {
+    color: #4d4d4d;
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+body.simplified .links.experience summary .role::after {
+    border-bottom: 1px solid #8d8d8d;
+    border-right: 1px solid #8d8d8d;
+    content: "";
+    display: inline-block;
+    height: 5px;
+    margin: 0px 0px 3px 10px;
+    transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -khtml-transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    width: 5px;
+}
+
+body.simplified .links.experience details[open] summary .role::after {
+    margin: 0px 0px 0px 10px;
+    transform: rotate(225deg);
+    -o-transform: rotate(225deg);
+    -ms-transform: rotate(225deg);
+    -moz-transform: rotate(225deg);
+    -khtml-transform: rotate(225deg);
+    -webkit-transform: rotate(225deg);
+}
+
+body.simplified .links.experience summary:hover .role {
+    color: #4078c0;
+}
+
+body.simplified .links.experience summary .weak {
+    display: block;
+    line-height: 20px;
+    margin-top: 2px;
+}
+
+body.simplified .links.experience .details {
+    padding: 14px 0px 10px 0px;
+}
+
+body.simplified .links.experience .details .weak {
+    display: block;
+    line-height: 20px;
+}
+
+body.simplified .links.experience .details p {
+    font-family: Heuristica, Georgia, serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 26px;
+    margin: 10px 0px 10px 0px;
+}
+
+body.simplified .links.experience .details ul {
+    font-family: Heuristica, Georgia, serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+    margin: 0px 0px 12px 0px;
+    padding: 0px 0px 0px 18px;
+}
+
+body.mobile-s.simplified .links.experience dl > dt {
+    display: none;
+}
+
+body.mobile-s.simplified .links.experience dl > dd {
+    display: block;
+    margin-left: 0px;
+    padding-bottom: 18px;
+}
+
+body.mobile-s.simplified .links.experience .details p {
+    line-height: 24px;
+}
+
 @media (prefers-color-scheme: dark) {
     html {
         background: #1d1d1d;
@@ -191,5 +294,13 @@ body.simplified .image-container {
     body.simplified .header a.simple:hover {
         border-bottom: 1px solid #ffffff;
         color: #ffffff;
+    }
+
+    body.simplified .links.experience summary .role {
+        color: #ffffff;
+    }
+
+    body.simplified .links.experience summary .role::after {
+        border-color: #f0f0f0;
     }
 }
