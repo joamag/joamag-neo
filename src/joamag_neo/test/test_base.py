@@ -23,7 +23,8 @@ class BaseTest(unittest.TestCase):
 
     def test_index(self):
         self.assertNotEqual(self.index.find("João Magalhães"), -1)
-        self.assertNotEqual(self.index.find('<section class="links">'), -1)
+        self.assertEqual(self.index.find('<section class="links">'), -1)
+        self.assertEqual(self.index.find("<dt>Company</dt>"), -1)
 
     def test_index_secure(self):
         self.assertEqual(self.index.find('href="http://'), -1)

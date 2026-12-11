@@ -20,18 +20,4 @@
             Want to get in touch? Ping me at <a class="simple" href="mailto:{{ email }}?subject={{ ("Hey %s, let's have a chat" % name)|urlencode }}">{{ email }}</a>.
         </p>
     </section>
-    <section class="links">
-        <dl>
-            <dt>Company</dt>
-            <dd>
-                <a href="https://hive.pt" target="_blank" rel="noopener">Hive Solutions</a>
-            </dd>
-            {% if email %}
-                <dt>Email</dt>
-                <dd>
-                    <a href="mailto:{{ email }}">{{ email }}</a>
-                </dd>
-            {% endif %}
-        </dl>
-    </section>
 {% endblock %}
