@@ -1,12 +1,5 @@
 {% extends "partials/layout.html.tpl" %}
 {% block content %}
-    {% set socials = [
-        {"label": "GitHub", "prefix": "github.com/", "handle": github},
-        {"label": "GitLab", "prefix": "gitlab.com/", "handle": gitlab},
-        {"label": "LinkedIn", "prefix": "linkedin.com/in/", "handle": linkedin},
-        {"label": "X (Twitter)", "prefix": "x.com/", "handle": twitter},
-        {"label": "Bluesky", "prefix": "", "handle": bluesky}
-    ] %}
     {{ menu("about") }}
     <div class="above">
         <img class="avatar" alt="{{ name }}" width="256" height="256" fetchpriority="high"
@@ -39,20 +32,6 @@
                     <a href="mailto:{{ email }}">{{ email }}</a>
                 </dd>
             {% endif %}
-        </dl>
-    </section>
-    <section class="links">
-        <dl>
-            {% for social in socials %}
-                {% if social.handle %}
-                    <dt>{{ social.label }}</dt>
-                    <dd>
-                        <a href="https://{{ social.prefix }}{{ social.handle }}" target="_blank" rel="noopener">
-                            {% if social.prefix %}<span class="weak">{{ social.prefix }}</span>{% endif %}{{ social.handle }}
-                        </a>
-                    </dd>
-                {% endif %}
-            {% endfor %}
         </dl>
     </section>
 {% endblock %}

@@ -91,12 +91,12 @@ class BaseTest(unittest.TestCase):
 
     def test_index_socials(self):
         self.assertNotEqual(self.index.find('href="https://github.com/joamag"'), -1)
-        self.assertNotEqual(self.index.find('href="https://gitlab.com/joamag"'), -1)
         self.assertNotEqual(
             self.index.find('href="https://linkedin.com/in/joamag"'), -1
         )
         self.assertNotEqual(self.index.find('href="https://x.com/joamag"'), -1)
-        self.assertNotEqual(self.index.find('href="https://joamag.bsky.social"'), -1)
+        self.assertEqual(self.index.find('href="https://gitlab.com/joamag"'), -1)
+        self.assertEqual(self.index.find('href="https://joamag.bsky.social"'), -1)
         self.assertEqual(self.index.find('href="https://twitter.com/joamag"'), -1)
 
         appier.conf_s("TWITTER", "joaomagalhaes")
@@ -112,6 +112,29 @@ class BaseTest(unittest.TestCase):
             result.find('name="twitter:site" content="@joaomagalhaes"'), -1
         )
         self.assertEqual(result.find('href="https://x.com/joamag"'), -1)
+
+    def test_index_footer(self):
+        self.assertNotEqual(self.index.find('aria-label="GitHub"'), -1)
+        self.assertNotEqual(self.index.find('aria-label="LinkedIn"'), -1)
+        self.assertNotEqual(self.index.find('aria-label="X (Twitter)"'), -1)
+        self.assertEqual(self.index.find('aria-label="GitLab"'), -1)
+
+    def test_index_footer_escape(self):
+        appier.conf_s("GITHUB", 'joamag" onmouseover="alert(1)')
+        try:
+            result = self.app.template(
+                "index.html.tpl", mode="simplified narrow center"
+            )
+        finally:
+            appier.conf_r("GITHUB")
+
+        self.assertNotEqual(
+            result.find(
+                'href="https://github.com/joamag&#34; onmouseover=&#34;alert(1)"'
+            ),
+            -1,
+        )
+        self.assertEqual(result.find('onmouseover="alert(1)"'), -1)
 
     def test_index_description(self):
         self.assertNotEqual(

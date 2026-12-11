@@ -235,6 +235,33 @@ body.mobile-s.simplified .links.experience .details p {
     line-height: 24px;
 }
 
+body.simplified .footer-container {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+body.simplified .footer-container .social a,
+body.simplified .footer-container .social a:hover {
+    border-bottom: none;
+}
+
+body.simplified .footer-container .social a {
+    color: #8d8d8d;
+    margin-left: 18px;
+}
+
+body.simplified .footer-container .social a:hover {
+    color: #4d4d4d;
+}
+
+body.simplified .footer-container .social svg {
+    fill: currentColor;
+    height: 15px;
+    vertical-align: middle;
+    width: 15px;
+}
+
 @media (prefers-color-scheme: dark) {
     html {
         background: #1d1d1d;
@@ -302,5 +329,13 @@ body.mobile-s.simplified .links.experience .details p {
 
     body.simplified .links.experience summary .role::after {
         border-color: #f0f0f0;
+    }
+
+    body.simplified .footer-container .social a {
+        color: #f0f0f0;
+    }
+
+    body.simplified .footer-container .social a:hover {
+        color: #ffffff;
     }
 }
