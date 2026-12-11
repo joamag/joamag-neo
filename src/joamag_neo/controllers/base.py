@@ -9,6 +9,10 @@ class BaseController(appier.Controller):
     def index(self):
         return self.template("index.html.tpl", mode="simplified narrow center")
 
+    @appier.route("/experience", "GET")
+    def experience(self):
+        return self.template("experience.html.tpl", mode="simplified narrow center")
+
     @appier.route("/blog", "GET")
     def blog(self):
         return self.template("blog.html.tpl", mode="simplified narrow center")

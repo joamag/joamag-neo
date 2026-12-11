@@ -1,14 +1,15 @@
 {%- set name = config.conf("NAME")|default("João Magalhães", True) -%}
 {%- set email = config.conf("EMAIL")|default("joao@joao.me", True) -%}
 {%- set github = config.conf("GITHUB")|default("joamag", True) -%}
-{%- set resume = config.conf("RESUME")|default("resume.joao.me", True) -%}
+{%- set resume = config.conf("RESUME")|default("resume.joao.me/compact", True) -%}
 # {{ name }}
 
-> Old school software engineer and technology enthusiast. Co-founder and Chief Executive Officer at Hive Solutions, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.
+> Old school software engineer and technology enthusiast. Partner at Hive Solutions and Frontdoor, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.
 
 ## Pages
 
 - [About]({{ url_for('base.index', absolute = True) }}): Profile, contacts and links.
+- [Experience]({{ url_for('base.experience', absolute = True) }}): Professional experience, role by role.
 - [Blog]({{ url_for('base.blog', absolute = True) }}): Posts about software, open source and side projects.
 - [Résumé](https://{{ resume }}): Detailed professional experience.
 

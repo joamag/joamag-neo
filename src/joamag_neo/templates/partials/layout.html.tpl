@@ -1,6 +1,6 @@
 {% extends "partials/base.html.tpl" %}
-{% set features = config.conf("FEATURES", ["about", "blog", "projects", "resume"], cast = list) %}
-{% set resume = config.conf("RESUME")|default("resume.joao.me", True) %}
+{% set features = config.conf("FEATURES", ["about", "experience", "blog", "projects", "resume"], cast = list) %}
+{% set resume = config.conf("RESUME")|default("resume.joao.me/compact", True) %}
 {% set handle = config.conf("HANDLE")|default("joamag", True) %}
 {% macro menu(section) -%}
     <div class="menu">
@@ -8,6 +8,9 @@
         <ul>
             {% if "about" in features %}
                 <li><a class="simple {% if section == 'about' %}active{% endif %}" href="/">About</a></li>
+            {% endif %}
+            {% if "experience" in features %}
+                <li><a class="simple {% if section == 'experience' %}active{% endif %}" href="/experience">Experience</a></li>
             {% endif %}
             {% if "blog" in features %}
                 <li><a class="simple {% if section == 'blog' %}active{% endif %}" href="/blog">Blog</a></li>

@@ -9,15 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Experience page listing every role, with the details shown on click
 
 ### Changed
 
-*
+* Bio now covers the partner roles at Hive Solutions and Frontdoor
+* Company and email list no longer shown on the home page
+* Social links moved to the footer as GitHub, LinkedIn and X icons
+* Résumé links now open the one-page CV by default
 
 ### Fixed
 
-*
+* Copyright year in the footer now reaches 2026
 
 ## [1.6.0] - 2026-08-24
 

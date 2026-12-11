@@ -23,7 +23,8 @@ class BaseTest(unittest.TestCase):
 
     def test_index(self):
         self.assertNotEqual(self.index.find("João Magalhães"), -1)
-        self.assertNotEqual(self.index.find('<section class="links">'), -1)
+        self.assertEqual(self.index.find('<section class="links">'), -1)
+        self.assertEqual(self.index.find("<dt>Company</dt>"), -1)
 
     def test_index_secure(self):
         self.assertEqual(self.index.find('href="http://'), -1)
@@ -75,14 +76,46 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<h3>@joaomagalhaes</h3>"), -1)
         self.assertEqual(result.find("<h3>@joamag</h3>"), -1)
 
+    def test_index_menu(self):
+        self.assertNotEqual(self.index.find('href="/experience">Experience</a>'), -1)
+
+        appier.conf_s("FEATURES", ["about", "blog", "projects", "resume"])
+        try:
+            result = self.app.template(
+                "index.html.tpl", mode="simplified narrow center"
+            )
+        finally:
+            appier.conf_r("FEATURES")
+
+        self.assertEqual(result.find('href="/experience"'), -1)
+        self.assertNotEqual(result.find('href="/projects">Projects</a>'), -1)
+
+    def test_index_resume(self):
+        self.assertNotEqual(
+            self.index.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
+        )
+
+        appier.conf_s("RESUME", "resume.joao.me")
+        try:
+            result = self.app.template(
+                "index.html.tpl", mode="simplified narrow center"
+            )
+        finally:
+            appier.conf_r("RESUME")
+
+        self.assertNotEqual(
+            result.find('rel="noopener" href="https://resume.joao.me">'), -1
+        )
+        self.assertEqual(result.find("resume.joao.me/compact"), -1)
+
     def test_index_socials(self):
         self.assertNotEqual(self.index.find('href="https://github.com/joamag"'), -1)
-        self.assertNotEqual(self.index.find('href="https://gitlab.com/joamag"'), -1)
         self.assertNotEqual(
             self.index.find('href="https://linkedin.com/in/joamag"'), -1
         )
         self.assertNotEqual(self.index.find('href="https://x.com/joamag"'), -1)
-        self.assertNotEqual(self.index.find('href="https://joamag.bsky.social"'), -1)
+        self.assertEqual(self.index.find('href="https://gitlab.com/joamag"'), -1)
+        self.assertEqual(self.index.find('href="https://joamag.bsky.social"'), -1)
         self.assertEqual(self.index.find('href="https://twitter.com/joamag"'), -1)
 
         appier.conf_s("TWITTER", "joaomagalhaes")
@@ -99,16 +132,51 @@ class BaseTest(unittest.TestCase):
         )
         self.assertEqual(result.find('href="https://x.com/joamag"'), -1)
 
+    def test_index_footer(self):
+        self.assertNotEqual(self.index.find("&copy; 2008-2026 João Magalhães"), -1)
+        self.assertNotEqual(self.index.find('aria-label="GitHub"'), -1)
+        self.assertNotEqual(self.index.find('aria-label="LinkedIn"'), -1)
+        self.assertNotEqual(self.index.find('aria-label="X (Twitter)"'), -1)
+        self.assertEqual(self.index.find('aria-label="GitLab"'), -1)
+        self.assertEqual(self.index.find("2008-2024"), -1)
+
+    def test_index_footer_escape(self):
+        appier.conf_s("GITHUB", 'joamag" onmouseover="alert(1)')
+        try:
+            result = self.app.template(
+                "index.html.tpl", mode="simplified narrow center"
+            )
+        finally:
+            appier.conf_r("GITHUB")
+
+        self.assertNotEqual(
+            result.find(
+                'href="https://github.com/joamag&#34; onmouseover=&#34;alert(1)"'
+            ),
+            -1,
+        )
+        self.assertEqual(result.find('onmouseover="alert(1)"'), -1)
+
     def test_index_description(self):
         self.assertNotEqual(
             self.index.find(
                 'name="description" content="Old school software engineer '
-                "and technology enthusiast. Co-founder and Chief Executive "
-                "Officer at Hive Solutions"
+                "and technology enthusiast. Partner at Hive Solutions and "
+                "Frontdoor, previously Co-founder and Chief Technology Officer"
             ),
             -1,
         )
+        self.assertEqual(self.index.find("Kraken"), -1)
         self.assertEqual(self.index.find("Amplemarket"), -1)
+
+    def test_index_experience(self):
+        self.assertNotEqual(self.index.find('href="https://www.hive.pt"'), -1)
+        self.assertNotEqual(self.index.find('href="https://frontdoorhq.com"'), -1)
+        self.assertEqual(self.index.find('href="https://www.kraken.com"'), -1)
+        self.assertEqual(
+            self.index.find("Previously Senior Engineering Manager at"), -1
+        )
+        self.assertEqual(self.index.find("Chief Executive Officer"), -1)
 
     def test_index_schema(self):
         match = re.search(
@@ -119,7 +187,7 @@ class BaseTest(unittest.TestCase):
         schema = json.loads(match.group(1))
         self.assertEqual(schema["@type"], "Person")
         self.assertEqual(schema["name"], "João Magalhães")
-        self.assertEqual(schema["jobTitle"], "Co-founder and Chief Executive Officer")
+        self.assertEqual(schema["jobTitle"], "Partner")
         self.assertEqual(schema["worksFor"]["name"], "Hive Solutions")
         self.assertEqual(schema["address"]["addressCountry"], "PT")
         self.assertEqual(len(schema["sameAs"]), 6)
@@ -174,6 +242,56 @@ class BaseTest(unittest.TestCase):
         )
         self.assertNotEqual(self.index.find('name="twitter:image:alt"'), -1)
 
+    def test_experience(self):
+        result = self.app.template(
+            "experience.html.tpl", mode="simplified narrow center"
+        )
+
+        self.assertNotEqual(result.find("<h1>Experience</h1>"), -1)
+        self.assertNotEqual(
+            result.find("<title>João Magalhães - Experience</title>"), -1
+        )
+        self.assertNotEqual(result.find('class="simple active" href="/experience"'), -1)
+        self.assertNotEqual(
+            result.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
+        )
+        self.assertEqual(result.count("<details>"), 11)
+        self.assertEqual(result.count("<summary>"), 11)
+        self.assertNotEqual(result.find("Senior Engineering Manager, Kraken"), -1)
+        self.assertNotEqual(result.find("Jan 2024 - Nov 2026"), -1)
+        self.assertNotEqual(result.find("Partner &amp; Advisor, Hive Solutions"), -1)
+        self.assertNotEqual(result.find("X++, C++, C#, Microsoft SQL Server"), -1)
+        self.assertEqual(result.find("<details open"), -1)
+        self.assertEqual(re.search("<ul>\\s*</ul>", result), None)
+
+    def test_experience_secure(self):
+        result = self.app.template(
+            "experience.html.tpl", mode="simplified narrow center"
+        )
+
+        self.assertEqual(result.find('href="http://'), -1)
+        self.assertEqual(result.find('href="//'), -1)
+        self.assertEqual(result.find('src="//'), -1)
+
+        unsafe = re.findall('target="_blank"(?![^>]*rel="noopener")', result)
+        self.assertEqual(len(unsafe), 0)
+
+    def test_experience_period(self):
+        result = self.app.template(
+            "experience.html.tpl", mode="simplified narrow center"
+        )
+
+        self.assertNotEqual(result.find("<dt>2023 - Now</dt>"), -1)
+        self.assertNotEqual(result.find("<dt>2024 - 2026</dt>"), -1)
+        self.assertNotEqual(result.find("<dt>2008</dt>"), -1)
+        self.assertEqual(result.find("<dt>2008 - 2008</dt>"), -1)
+
+    def test_experience_route(self):
+        result = self.app.get("/experience")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(result.data.find("<h1>Experience</h1>".encode("utf-8")), -1)
+
     def test_blog(self):
         result = self.app.template("blog.html.tpl", mode="simplified narrow center")
 
@@ -183,7 +301,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<title>João Magalhães - Blog</title>"), -1)
         self.assertNotEqual(result.find('<section class="blog">'), -1)
         self.assertNotEqual(
-            result.find('rel="noopener" href="https://resume.joao.me"'), -1
+            result.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
         )
         self.assertEqual(result.find("Amplemarket"), -1)
 
@@ -220,11 +338,15 @@ class BaseTest(unittest.TestCase):
 
         self.assertEqual(result.startswith("# João Magalhães"), True)
         self.assertNotEqual(result.find("## Pages"), -1)
+        self.assertNotEqual(result.find("- [Experience]("), -1)
         self.assertNotEqual(result.find("## Projects"), -1)
         self.assertNotEqual(
             result.find("[Boytacean](https://github.com/joamag/boytacean)"), -1
         )
         self.assertNotEqual(result.find("joao@joao.me"), -1)
+        self.assertNotEqual(result.find("[Résumé](https://resume.joao.me/compact)"), -1)
+        self.assertEqual(result.find("Kraken"), -1)
+        self.assertEqual(result.find("Chief Executive Officer"), -1)
         self.assertEqual(result.find("Amplemarket"), -1)
 
     def test_llms_route(self):
