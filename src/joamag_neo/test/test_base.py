@@ -114,10 +114,12 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find('href="https://x.com/joamag"'), -1)
 
     def test_index_footer(self):
+        self.assertNotEqual(self.index.find("&copy; 2008-2026 João Magalhães"), -1)
         self.assertNotEqual(self.index.find('aria-label="GitHub"'), -1)
         self.assertNotEqual(self.index.find('aria-label="LinkedIn"'), -1)
         self.assertNotEqual(self.index.find('aria-label="X (Twitter)"'), -1)
         self.assertEqual(self.index.find('aria-label="GitLab"'), -1)
+        self.assertEqual(self.index.find("2008-2024"), -1)
 
     def test_index_footer_escape(self):
         appier.conf_s("GITHUB", 'joamag" onmouseover="alert(1)')
