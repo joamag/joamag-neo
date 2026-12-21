@@ -28,6 +28,31 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(self.index.find('<section class="links">'), -1)
         self.assertEqual(self.index.find("<dt>Company</dt>"), -1)
 
+    def test_index_punch_line(self):
+        self.assertNotEqual(
+            self.index.find(
+                "Old-school software engineer building the new-school way: "
+                "small teams, sharp tools, AI as leverage.<br/>"
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            self.index.find(
+                "Software engineer since the 2000s. "
+                "Building in Rust, betting on the maker.<br/>"
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            re.search(
+                "I build software end to end: idea, design, code, ship\\. "
+                "Old school, with new tools\\.\\s*</p>\\s*<p>\\s*Partner at",
+                self.index,
+            ),
+            None,
+        )
+        self.assertEqual(self.index.find("technology enthusiast"), -1)
+
     def test_index_secure(self):
         self.assertEqual(self.index.find('href="http://'), -1)
         self.assertEqual(self.index.find('href="//'), -1)
@@ -162,8 +187,9 @@ class BaseTest(unittest.TestCase):
     def test_index_description(self):
         self.assertNotEqual(
             self.index.find(
-                'name="description" content="Old school software engineer '
-                "and technology enthusiast. Partner at Hive Solutions and "
+                'name="description" content="Old-school software engineer '
+                "building the new-school way: small teams, sharp tools, AI as "
+                "leverage. Partner at Hive Solutions and "
                 "Frontdoor, previously Co-founder and Chief Technology Officer"
             ),
             -1,
@@ -534,6 +560,14 @@ class BaseTest(unittest.TestCase):
         result = self.app.template("llms.txt.tpl", content_type="text/plain")
 
         self.assertEqual(result.startswith("# João Magalhães"), True)
+        self.assertNotEqual(
+            result.find(
+                "> Old-school software engineer building the new-school way: "
+                "small teams, sharp tools, AI as leverage. Partner at"
+            ),
+            -1,
+        )
+        self.assertEqual(result.find("technology enthusiast"), -1)
         self.assertNotEqual(result.find("## Pages"), -1)
         self.assertNotEqual(result.find("- [Experience]("), -1)
         self.assertNotEqual(result.find("## Projects"), -1)
