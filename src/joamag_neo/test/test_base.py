@@ -322,7 +322,16 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find('class="simple active" href="/blog"'), -1)
         self.assertEqual(result.find("ChatGPT"), -1)
         self.assertEqual(result.find("blog/001/"), -1)
+
+    def test_post_secure(self):
+        result = self.app.template("post.html.tpl", mode="simplified narrow center")
+
         self.assertEqual(result.find('href="http://'), -1)
+        self.assertEqual(result.find('href="//'), -1)
+        self.assertEqual(result.find('src="//'), -1)
+
+        unsafe = re.findall('target="_blank"(?![^>]*rel="noopener")', result)
+        self.assertEqual(len(unsafe), 0)
 
     def test_post_route(self):
         result = self.app.get("/post")
