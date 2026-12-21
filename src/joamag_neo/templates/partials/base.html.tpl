@@ -42,4 +42,5 @@
 {% set twitter_card = twitter_card|default("summary", True) %}
 {% set published = published|default("", True) %}
 {% set reading = reading|default("", True) %}
+{% set canonical = canonical|default("", True) %}
 {% block html scoped %}{% endblock %}

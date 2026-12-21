@@ -266,6 +266,7 @@ class BaseTest(unittest.TestCase):
             self.index.find('property="og:image:height" content="256"'), -1
         )
         self.assertNotEqual(self.index.find('property="og:locale" content="en_US"'), -1)
+        self.assertEqual(self.index.find('rel="canonical"'), -1)
 
     def test_index_twitter(self):
         self.assertNotEqual(
@@ -1029,6 +1030,19 @@ class BaseTest(unittest.TestCase):
         )
 
         self.assertNotEqual(
+            result.find(
+                '<link rel="canonical" href="/blog/the-return-of-the-maker" />'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find(
+                '<meta property="og:url" '
+                'content="http://localhost:8080/blog/the-return-of-the-maker" />'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
             result.find('property="og:title" content="The return of the maker"'), -1
         )
         self.assertNotEqual(
@@ -1160,6 +1174,55 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.code, 200)
         self.assertNotEqual(
             result.data.find("<h1>The return of the maker</h1>".encode("utf-8")), -1
+        )
+
+    def test_blog_post_alias(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("2026-12-21-the-return-of-the-maker")
+
+        self.assertEqual(post["slug"], "the-return-of-the-maker")
+        self.assertEqual(controller._alias(post), "2026-12-21-the-return-of-the-maker")
+
+        result = self.app.get("/blog/2026-12-21-the-return-of-the-maker")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find("<h1>The return of the maker</h1>".encode("utf-8")), -1
+        )
+        self.assertNotEqual(
+            re.search(
+                '<link rel="canonical" href="[^"]*/blog/the-return-of-the-maker" />'.encode(
+                    "utf-8"
+                ),
+                result.data,
+            ),
+            None,
+        )
+
+        # only the ISO date of the post, in front of its slug, makes for
+        # its alias, any other date or order is not found
+        result = self.app.get("/blog/2026-12-22-the-return-of-the-maker")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/21-12-2026-the-return-of-the-maker")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/the-return-of-the-maker-2026-12-21")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/2026-12-21")
+        self.assertEqual(result.code, 404)
+
+        # the alias of a draft is not served either, as its slug
+        post["published"] = False
+        try:
+            result = self.app.get("/blog/2026-12-21-the-return-of-the-maker")
+        finally:
+            post["published"] = True
+
+        self.assertEqual(result.code, 404)
+        self.assertEqual(
+            result.data.find("The return of the maker".encode("utf-8")), -1
         )
 
     def test_blog_post_card(self):
