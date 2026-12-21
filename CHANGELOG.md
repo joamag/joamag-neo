@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* Blog posts also served at an address with their date, the plain one kept as canonical
+*
 
 ### Changed
 
@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 *
+
+## [1.12.0] - 2026-12-21
+
+### Added
+
+* Blog posts also served at an address with their date, the plain one kept as canonical
 
 ## [1.11.0] - 2026-12-21
 
