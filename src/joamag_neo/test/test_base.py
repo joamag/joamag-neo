@@ -384,7 +384,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             re.search(
                 "the odd experiment\\s+that got out of hand, from old-school "
-                "engineering to building the\\s+new-school way with AI\\.<br/>",
+                "engineering to building the\\s+new-school way with AI\\.\\s+</p>",
                 result,
             ),
             None,
@@ -392,14 +392,15 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             re.search(
                 "to be worth writing down, usually after building it, shipping it "
-                "and\\s+living with it for a while\\.<br/>",
+                "and\\s+living with it for a while\\.\\s+</p>",
                 result,
             ),
             None,
         )
+        self.assertEqual(result.count('<p class="condensed">'), 3)
         self.assertNotEqual(
             re.search(
-                'Follow along through the <a class="simple" '
+                '<p class="condensed">\\s+Follow along through the <a class="simple" '
                 'href="/blog/feed.atom">Atom</a>\\s+or <a class="simple" '
                 'href="/blog/feed.rss">RSS</a> feed\\.',
                 result,

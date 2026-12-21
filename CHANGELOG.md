@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * "The return of the maker" also listed under the AI topic
-* Longer blog intro, so its lines no longer end on a lone word on desktop
+* Longer blog intro in three paragraphs, so its lines no longer end on a lone word on desktop
 
 ### Fixed
 
