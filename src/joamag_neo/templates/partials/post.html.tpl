@@ -16,7 +16,7 @@
     {{ menu("blog") }}
     <section class="title">
         <h1>{{ post.title }}</h1>
-        <h4>{{ post.date }}</h4>
+        <h4>{{ post.date }} &middot; {{ name }}{% if post.minutes %} &middot; {{ post.minutes }} min read{% endif %}</h4>
         {% if post.topics %}
             <nav class="topics">
                 {% for tag in post.topics %}

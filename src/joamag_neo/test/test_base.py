@@ -583,7 +583,12 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find('<section class="title">'), -1)
         self.assertNotEqual(result.find('<script type="application/ld+json">'), -1)
         self.assertNotEqual(result.find("<h1>The return of the maker</h1>"), -1)
-        self.assertNotEqual(result.find("<h4>21-12-2026</h4>"), -1)
+        self.assertNotEqual(
+            result.find(
+                "<h4>21-12-2026 &middot; João Magalhães &middot; 4 min read</h4>"
+            ),
+            -1,
+        )
         self.assertNotEqual(
             result.find("<title>João Magalhães - The return of the maker</title>"), -1
         )
@@ -602,7 +607,10 @@ class BaseTest(unittest.TestCase):
         )
 
         self.assertNotEqual(
-            re.search('<h4>21-12-2026</h4>\\s*<nav class="topics">', result), None
+            re.search(
+                '<h4>21-12-2026 &middot; [^<]*</h4>\\s*<nav class="topics">', result
+            ),
+            None,
         )
         self.assertNotEqual(
             result.find(
@@ -750,6 +758,9 @@ class BaseTest(unittest.TestCase):
         )
         self.assertEqual(result.find("/images/cards/"), -1)
         self.assertEqual(result.find("twitter:label1"), -1)
+        self.assertNotEqual(
+            result.find("<h4>21-12-2026 &middot; João Magalhães</h4>"), -1
+        )
 
     def test_blog_post_secure(self):
         controller = self.app.get_controller("BaseController")
