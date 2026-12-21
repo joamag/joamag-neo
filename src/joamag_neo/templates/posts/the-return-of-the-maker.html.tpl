@@ -1,11 +1,5 @@
-{% extends "partials/layout.html.tpl" %}
-{% block content %}
-    {{ menu("blog") }}
-    <section class="title">
-        <h1>The return of the maker</h1>
-        <h4>21-12-2026</h4>
-    </section>
-    <section class="blog">
+{% extends "partials/post.html.tpl" %}
+{% block post %}
         <p>
             AI is quietly merging three jobs back into one. The product manager, the product designer and the software engineer are collapsing into a single role: the maker.
         </p>
@@ -69,5 +63,4 @@
         <p>
             We spent forty years splitting the work apart. AI is putting it back together.
         </p>
-    </section>
 {% endblock %}

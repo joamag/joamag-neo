@@ -12,9 +12,11 @@
         </p>
     </section>
     <section class="blog">
-        <p class="highlight">
-            <a class="simple" href="/post">The return of the maker</a><br/>
-            <time>21-12-2026</time>
-        </p>
+        {% for post in posts %}
+            <p class="highlight">
+                <a class="simple" href="{{ url_for('base.blog_post', slug = post.slug) }}">{{ post.title }}</a><br/>
+                <time>{{ post.date }}</time>
+            </p>
+        {% endfor %}
     </section>
 {% endblock %}
