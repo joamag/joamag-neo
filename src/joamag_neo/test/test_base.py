@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import re
+import sys
 import json
 import logging
 import unittest
@@ -344,6 +345,40 @@ class BaseTest(unittest.TestCase):
         )
         self.assertEqual(result.data.count('<p class="highlight">'.encode("utf-8")), 0)
 
+    def test_blog_multiple(self):
+        controller = self.app.get_controller("BaseController")
+        posts = sys.modules[controller.__module__].POSTS
+        posts.insert(
+            0,
+            dict(
+                slug="the-next-one",
+                title="The next one",
+                date="28-12-2026",
+                published=True,
+            ),
+        )
+        posts.insert(
+            0, dict(slug="a-draft", title="A draft", date="30-12-2026", published=False)
+        )
+        try:
+            result = self.app.template(
+                "blog.html.tpl",
+                mode="simplified narrow center",
+                posts=controller._published(),
+            )
+        finally:
+            del posts[:2]
+
+        self.assertEqual(result.count('<p class="highlight">'), 2)
+        self.assertNotEqual(
+            result.find('href="/blog/the-next-one">The next one</a>'), -1
+        )
+        self.assertEqual(
+            result.find("The next one") < result.find("The return of the maker"), True
+        )
+        self.assertEqual(result.find("A draft"), -1)
+        self.assertEqual(result.find("/blog/a-draft"), -1)
+
     def test_blog_post(self):
         controller = self.app.get_controller("BaseController")
         result = self.app.template(
@@ -407,6 +442,7 @@ class BaseTest(unittest.TestCase):
         post["published"] = False
         level = self.app.level
         try:
+            self.app.level = logging.DEBUG
             preview = self.app.get("/blog/the-return-of-the-maker")
             self.app.level = logging.INFO
             result = self.app.get("/blog/the-return-of-the-maker")
@@ -433,6 +469,31 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(
             result.headers.get("Location").endswith("/blog/the-return-of-the-maker"),
             True,
+        )
+
+    def test_post_latest(self):
+        controller = self.app.get_controller("BaseController")
+        posts = sys.modules[controller.__module__].POSTS
+        posts.insert(
+            0,
+            dict(
+                slug="the-next-one",
+                title="The next one",
+                date="28-12-2026",
+                published=True,
+            ),
+        )
+        posts.insert(
+            0, dict(slug="a-draft", title="A draft", date="30-12-2026", published=False)
+        )
+        try:
+            result = self.app.get("/post")
+        finally:
+            del posts[:2]
+
+        self.assertEqual(result.code, 303)
+        self.assertEqual(
+            result.headers.get("Location").endswith("/blog/the-next-one"), True
         )
 
     def test_post_draft(self):
