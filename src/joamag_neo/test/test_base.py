@@ -32,26 +32,28 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             self.index.find(
                 "Old-school software engineer building the new-school way: "
-                "small teams, sharp tools, AI as leverage.<br/>"
+                "small teams and AI as leverage.<br/>"
             ),
             -1,
         )
         self.assertNotEqual(
             self.index.find(
                 "Software engineer since the 2000s. "
-                "Building mostly in Rust, TypeScript and C, betting on the maker.<br/>"
+                "Building mostly in Rust, TypeScript and C.<br/>"
             ),
             -1,
         )
         self.assertNotEqual(
             re.search(
-                "I build software end to end: idea, design, code, ship\\. "
-                "Old school, with new tools\\.\\s*</p>\\s*<p>\\s*Partner at",
+                "I build software end to end: idea, design, code, ship - "
+                "old school, but with new tools\\.\\s*</p>\\s*<p>\\s*Partner at",
                 self.index,
             ),
             None,
         )
         self.assertEqual(self.index.find("technology enthusiast"), -1)
+        self.assertEqual(self.index.find("sharp tools"), -1)
+        self.assertEqual(self.index.find("betting on the maker"), -1)
 
     def test_index_secure(self):
         self.assertEqual(self.index.find('href="http://'), -1)
@@ -188,7 +190,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             self.index.find(
                 'name="description" content="Old-school software engineer '
-                "building the new-school way: small teams, sharp tools, AI as "
+                "building the new-school way: small teams and AI as "
                 "leverage. Partner at Hive Solutions and "
                 "Frontdoor, previously Co-founder and Chief Technology Officer"
             ),
@@ -906,7 +908,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             result.find(
                 "> Old-school software engineer building the new-school way: "
-                "small teams, sharp tools, AI as leverage. Partner at"
+                "small teams and AI as leverage. Partner at"
             ),
             -1,
         )

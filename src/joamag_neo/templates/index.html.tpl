@@ -8,9 +8,9 @@
     <section class="header">
         <h1>{{ name }}</h1>
         <p>
-            Old-school software engineer building the new-school way: small teams, sharp tools, AI as leverage.<br/>
-            Software engineer since the 2000s. Building mostly in Rust, TypeScript and C, betting on the maker.<br/>
-            I build software end to end: idea, design, code, ship. Old school, with new tools.
+            Old-school software engineer building the new-school way: small teams and AI as leverage.<br/>
+            Software engineer since the 2000s. Building mostly in Rust, TypeScript and C.<br/>
+            I build software end to end: idea, design, code, ship - old school, but with new tools.
         </p>
         <p>
             Partner at <a class="simple" href="https://www.hive.pt" target="_blank" rel="noopener">Hive Solutions</a> and <a class="simple" href="https://frontdoorhq.com" target="_blank" rel="noopener">Frontdoor</a>.<br/>
