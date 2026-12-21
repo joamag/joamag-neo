@@ -4,7 +4,7 @@
 {%- set resume = config.conf("RESUME")|default("resume.joao.me/compact", True) -%}
 # {{ name }}
 
-> Old school software engineer and technology enthusiast. Partner at Hive Solutions and Frontdoor, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.
+> Old-school software engineer building the new-school way: small teams, sharp tools, AI as leverage. Partner at Hive Solutions and Frontdoor, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.
 
 ## Pages
 

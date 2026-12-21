@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Old post address now opens the latest post
 * Post titles now shown in the browser tab
 * Tests now also run on Python 3.15
+* New punch line on the home page, set apart from the professional details
+* Search results and social previews now open with the new punch line
 
 ## [1.7.0] - 2026-12-11
 
