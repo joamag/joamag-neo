@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Topics for blog posts, shown as hashtags that list every post on the same topic
+* Post topics shared with search engines and link previews
 
 ### Changed
 

@@ -4,6 +4,7 @@
 {% set author = author|default(name, True) %}
 {% set description = description|default("Old-school software engineer building the new-school way: small teams, sharp tools, AI as leverage. Partner at Hive Solutions and Frontdoor, previously Co-founder and Chief Technology Officer at Platforme. Creator of Appier, Netius and Colony framework.", True) %}
 {% set keywords = keywords|default("software development,ios development,full stack development,developers", True) %}
+{% set tags = tags|default([], True) %}
 {% set twitter = config.conf("TWITTER")|default("joamag", True) %}
 {% set email = config.conf("EMAIL")|default("joao@joao.me", True) %}
 {% set github = config.conf("GITHUB")|default("joamag", True) %}

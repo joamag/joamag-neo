@@ -8,12 +8,14 @@ POSTS = [
         slug="the-return-of-the-maker",
         title="The return of the maker",
         date="21-12-2026",
+        topics=["ai-processes", "software-development-lifecycle", "opinion"],
         published=True,
     )
 ]
 """ The blog posts, newest first, each one rendered from the
-template under the posts directory named after its slug, the
-unpublished ones are only reachable in development mode """
+template under the posts directory named after its slug and
+listed under each of its topics, the unpublished ones are only
+reachable in development mode """
 
 
 class BaseController(appier.Controller):
@@ -27,8 +29,19 @@ class BaseController(appier.Controller):
 
     @appier.route("/blog", "GET")
     def blog(self):
+        # only the topics of the published posts are accepted as a
+        # filter, so that an unknown (or crafted) topic is never echoed
+        # back into the page nor reveals the topics of the drafts
+        topic = self.field("topic", None)
+        topics = self._topics()
+        if topic and not topic in topics:
+            raise appier.NotFoundError(message="Topic not found")
         return self.template(
-            "blog.html.tpl", mode="simplified narrow center", posts=self._published()
+            "blog.html.tpl",
+            mode="simplified narrow center",
+            posts=self._published(topic=topic),
+            topics=topics,
+            topic=topic,
         )
 
     @appier.route("/blog/<str:slug>", "GET")
@@ -75,8 +88,12 @@ class BaseController(appier.Controller):
             return False
         return self.template("error.html.tpl", mode="simplified", error=error)
 
-    def _published(self):
-        return [post for post in POSTS if post["published"]]
+    def _published(self, topic=None):
+        return [
+            post
+            for post in POSTS
+            if post["published"] and (not topic or topic in post.get("topics", []))
+        ]
 
     def _post(self, slug):
         # looks for the post with the provided slug, the template is
@@ -90,3 +107,13 @@ class BaseController(appier.Controller):
                 break
             return post
         raise appier.NotFoundError(message="Post not found")
+
+    def _topics(self):
+        # counts the published posts under each topic so that the most
+        # used topics come first, with ties broken by name to keep the
+        # order stable, a topic only used by drafts is never listed
+        counts = dict()
+        for post in self._published():
+            for topic in post.get("topics", []):
+                counts[topic] = counts.get(topic, 0) + 1
+        return sorted(counts, key=lambda topic: (-counts[topic], topic))
