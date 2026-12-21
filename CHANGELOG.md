@@ -9,16 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [1.11.0] - 2026-12-21
+
+### Added
+
 * Atom and RSS feeds of the blog, also one per topic, found from every page
 
 ### Changed
 
 * "The return of the maker" also listed under the AI topic
 * Longer blog intro in three paragraphs, so its lines no longer end on a lone word on desktop
-
-### Fixed
-
-*
 
 ## [1.10.0] - 2026-12-21
 
