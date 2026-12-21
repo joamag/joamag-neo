@@ -13,11 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-* Reworded personal summary on the home page, search results and link previews
+*
 
 ### Fixed
 
 *
+
+## [1.9.1] - 2026-12-21
+
+### Changed
+
+* Reworded personal summary on the home page, search results and link previews
 
 ## [1.9.0] - 2026-12-21
 
