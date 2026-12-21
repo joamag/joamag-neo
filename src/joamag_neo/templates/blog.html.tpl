@@ -8,14 +8,18 @@
             <p class="condensed">
                 Showing {% if posts|length == 1 %}the only post{% else %}the {{ posts|length }} posts{% endif %}
                 tagged <b>#{{ topic }}</b>.<br/>
-                <a class="simple" href="{{ url_for('base.blog') }}">Show all posts</a>
+                <a class="simple" href="{{ url_for('base.blog') }}">Show all posts</a>, or follow #{{ topic }}
+                through its <a class="simple" href="{{ url_for('base.blog_atom', topic = topic) }}">Atom</a>
+                or <a class="simple" href="{{ url_for('base.blog_rss', topic = topic) }}">RSS</a> feed.
             </p>
         {% else %}
             <p class="condensed">
                 Occasional writing about software, side projects and the odd experiment
                 that got out of hand.<br/>
                 Nothing on a schedule, just whatever turned out interesting enough
-                to be worth writing down.
+                to be worth writing down.<br/>
+                Follow along through the <a class="simple" href="{{ url_for('base.blog_atom') }}">Atom</a>
+                or <a class="simple" href="{{ url_for('base.blog_rss') }}">RSS</a> feed.
             </p>
         {% endif %}
         {% if topics %}

@@ -11,6 +11,8 @@
 - [About]({{ url_for('base.index', absolute = True) }}): Profile, contacts and links.
 - [Experience]({{ url_for('base.experience', absolute = True) }}): Professional experience, role by role.
 - [Blog]({{ url_for('base.blog', absolute = True) }}): Posts about software, open source and side projects.
+- [Atom feed]({{ url_for('base.blog_atom', absolute = True) }}): Every blog post in full, newest first, narrowed to one topic with `?topic=`.
+- [RSS feed]({{ url_for('base.blog_rss', absolute = True) }}): The same blog posts as an RSS feed.
 - [Résumé](https://{{ resume }}): Detailed professional experience.
 
 ## Projects

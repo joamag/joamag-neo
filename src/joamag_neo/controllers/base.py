@@ -1,6 +1,9 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
+import datetime
+import email.utils
+
 import appier
 
 POSTS = [
@@ -32,13 +35,8 @@ class BaseController(appier.Controller):
 
     @appier.route("/blog", "GET")
     def blog(self):
-        # only the topics of the published posts are accepted as a
-        # filter, so that an unknown (or crafted) topic is never echoed
-        # back into the page nor reveals the topics of the drafts
-        topic = self.field("topic", None)
         topics = self._topics()
-        if topic and not topic in topics:
-            raise appier.NotFoundError(message="Topic not found")
+        topic = self._topic(topics)
         return self.template(
             "blog.html.tpl",
             mode="simplified narrow center",
@@ -46,6 +44,16 @@ class BaseController(appier.Controller):
             topics=topics,
             topic=topic,
         )
+
+    @appier.route("/blog/feed.atom", "GET")
+    def blog_atom(self):
+        # the routes of the feeds come before the one of the posts, as
+        # the slug of a post may hold a dot and would then match them
+        return self._feed("atom.xml.tpl", "application/atom+xml")
+
+    @appier.route("/blog/feed.rss", "GET")
+    def blog_rss(self):
+        return self._feed("rss.xml.tpl", "application/rss+xml")
 
     @appier.route("/blog/<str:slug>", "GET")
     def blog_post(self, slug):
@@ -120,3 +128,44 @@ class BaseController(appier.Controller):
             for topic in post.get("topics", []):
                 counts[topic] = counts.get(topic, 0) + 1
         return sorted(counts, key=lambda topic: (-counts[topic], topic))
+
+    def _topic(self, topics):
+        # only the topics of the published posts are accepted as a
+        # filter, so that an unknown (or crafted) topic is never echoed
+        # back into the page nor reveals the topics of the drafts
+        topic = self.field("topic", None)
+        if topic and not topic in topics:
+            raise appier.NotFoundError(message="Topic not found")
+        return topic
+
+    def _feed(self, template, content_type):
+        # the feeds take the same topic filter as the blog listing and
+        # carry every post in full, newest first, an empty blog having
+        # no feed as there is no post to date it from
+        topic = self._topic(self._topics())
+        posts = self._published(topic=topic)
+        if not posts:
+            raise appier.NotFoundError(message="No published posts")
+        return self.template(
+            template,
+            content_type=content_type,
+            posts=[self._entry(post) for post in posts],
+            topic=topic,
+        )
+
+    def _entry(self, post):
+        # renders the post without the page layout, as carried by the
+        # feeds, and dates it at midnight UTC in the formats of both of
+        # them, the one of RSS formatted apart from the current locale
+        # (that would otherwise translate the names of days and months)
+        date = datetime.datetime.strptime(post["date"], "%d-%m-%Y")
+        date = date.replace(tzinfo=datetime.timezone.utc)
+        content = self.template(
+            "posts/%s.html.tpl" % post["slug"], detached=True, feed=True, post=post
+        )
+        return dict(
+            post,
+            content=content.strip(),
+            updated=date.isoformat(),
+            pub_date=email.utils.format_datetime(date),
+        )

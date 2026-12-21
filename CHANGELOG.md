@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Atom and RSS feeds of the blog, also one per topic, found from every page
 
 ### Changed
 

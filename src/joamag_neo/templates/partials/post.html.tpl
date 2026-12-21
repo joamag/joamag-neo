@@ -1,4 +1,4 @@
-{% extends "partials/layout.html.tpl" %}
+{% extends "partials/entry.html.tpl" if feed else "partials/layout.html.tpl" %}
 {% block title %} - {{ post.title }}{% endblock %}
 {% set type = "article" %}
 {% set tags = post.topics|default([], True)|map("replace", "-", " ")|list %}
