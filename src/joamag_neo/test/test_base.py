@@ -1036,13 +1036,6 @@ class BaseTest(unittest.TestCase):
             -1,
         )
         self.assertNotEqual(
-            result.find(
-                '<meta property="og:url" '
-                'content="http://localhost:8080/blog/the-return-of-the-maker" />'
-            ),
-            -1,
-        )
-        self.assertNotEqual(
             result.find('property="og:title" content="The return of the maker"'), -1
         )
         self.assertNotEqual(
@@ -1194,6 +1187,17 @@ class BaseTest(unittest.TestCase):
                 '<link rel="canonical" href="[^"]*/blog/the-return-of-the-maker" />'.encode(
                     "utf-8"
                 ),
+                result.data,
+            ),
+            None,
+        )
+
+        # the preview of the link is of the address of the alias, so that
+        # it is fetched again by the services that cached the one of the slug
+        self.assertNotEqual(
+            re.search(
+                '<meta property="og:url" content="[^"]*'
+                '/blog/2026-12-21-the-return-of-the-maker" />'.encode("utf-8"),
                 result.data,
             ),
             None,
