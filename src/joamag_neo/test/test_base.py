@@ -531,7 +531,7 @@ class BaseTest(unittest.TestCase):
 
         self.assertEqual(
             topics,
-            ["opinion", "ai-processes", "rust", "software-development-lifecycle"],
+            ["opinion", "ai", "ai-processes", "rust", "software-development-lifecycle"],
         )
         self.assertNotEqual(
             re.search("Showing the 2 posts\\s+tagged <b>#opinion</b>\\.", result), None
@@ -637,14 +637,17 @@ class BaseTest(unittest.TestCase):
             result.find('<a class="topic" href="/blog?topic=opinion">#opinion</a>'), -1
         )
         self.assertNotEqual(
+            result.find('<a class="topic" href="/blog?topic=ai">#ai</a>'), -1
+        )
+        self.assertNotEqual(
             result.find(
                 'name="keywords" content="ai processes,'
-                'software development lifecycle,opinion"'
+                'software development lifecycle,opinion,ai"'
             ),
             -1,
         )
         self.assertNotEqual(result.find('property="og:type" content="article"'), -1)
-        self.assertEqual(result.count('property="article:tag"'), 3)
+        self.assertEqual(result.count('property="article:tag"'), 4)
         self.assertNotEqual(
             result.find(
                 'property="article:tag" content="software development lifecycle"'
@@ -729,7 +732,7 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(schemas[1]["headline"], "The return of the maker")
         self.assertEqual(schemas[1]["datePublished"], "2026-12-21")
         self.assertEqual(schemas[1]["author"]["name"], "João Magalhães")
-        self.assertEqual(len(schemas[1]["keywords"]), 3)
+        self.assertEqual(len(schemas[1]["keywords"]), 4)
         self.assertEqual(
             schemas[1]["url"].endswith("/blog/the-return-of-the-maker"), True
         )
