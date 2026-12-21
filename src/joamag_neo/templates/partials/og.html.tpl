@@ -1,13 +1,17 @@
 <meta property="og:type" content="{{ type }}" />
 <meta property="og:site_name" content="{{ title }}" />
-<meta property="og:title" content="{{ title }}" />
+<meta property="og:title" content="{{ headline }}" />
 <meta property="og:description" content="{{ description }}" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="{{ url_for('location', absolute = True) }}" />
-<meta property="og:image" content="{{ url_for('static', filename = 'images/avatar_neo.png', absolute = True, touch = False) }}" />
-<meta property="og:image:width" content="256" />
-<meta property="og:image:height" content="256" />
-<meta property="og:image:alt" content="{{ name }}" />
+<meta property="og:image" content="{{ url_for('static', filename = image, absolute = True, touch = False) }}" />
+<meta property="og:image:width" content="{{ image_width }}" />
+<meta property="og:image:height" content="{{ image_height }}" />
+<meta property="og:image:alt" content="{{ image_alt }}" />
+{% if published %}
+<meta property="article:published_time" content="{{ published }}" />
+<meta property="article:author" content="{{ url_for('base.index', absolute = True) }}" />
+{% endif %}
 {% for tag in tags %}
 <meta property="article:tag" content="{{ tag }}" />
 {% endfor %}

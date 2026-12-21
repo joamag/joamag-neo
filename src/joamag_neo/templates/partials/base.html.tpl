@@ -34,4 +34,12 @@
 {% set copyright_year = owner.copyright_year|default(copyright_year, True)|default("2008-2026", True) %}
 {% if htitle %}{% set title = htitle + " - " + title %}{% endif %}
 {% if hdescription %}{% set description = hdescription %}{% endif %}
+{% set headline = headline|default(title, True) %}
+{% set image = image|default("images/avatar_neo.png", True) %}
+{% set image_width = image_width|default(256, True) %}
+{% set image_height = image_height|default(256, True) %}
+{% set image_alt = image_alt|default(name, True) %}
+{% set twitter_card = twitter_card|default("summary", True) %}
+{% set published = published|default("", True) %}
+{% set reading = reading|default("", True) %}
 {% block html scoped %}{% endblock %}

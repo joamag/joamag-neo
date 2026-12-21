@@ -33,3 +33,23 @@
     "sameAs": {{ same_as|tojson }}
 }
 </script>
+{% if post and published %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ headline|tojson }},
+    "description": {{ description|tojson }},
+    "image": {{ url_for('static', filename = image, absolute = True, touch = False)|tojson }},
+    "url": {{ url_for('base.blog_post', slug = post.slug, absolute = True)|tojson }},
+    "datePublished": {{ published|tojson }},
+    "keywords": {{ tags|tojson }},
+    "inLanguage": "en",
+    "author": {
+        "@type": "Person",
+        "name": {{ name|tojson }},
+        "url": {{ url_for('base.index', absolute = True)|tojson }}
+    }
+}
+</script>
+{% endif %}
