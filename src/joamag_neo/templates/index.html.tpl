@@ -9,7 +9,7 @@
         <h1>{{ name }}</h1>
         <p>
             Old-school software engineer building the new-school way: small teams, sharp tools, AI as leverage.<br/>
-            Software engineer since the 2000s. Building in Rust, betting on the maker.<br/>
+            Software engineer since the 2000s. Building mostly in Rust, TypeScript and C, betting on the maker.<br/>
             I build software end to end: idea, design, code, ship. Old school, with new tools.
         </p>
         <p>

@@ -39,7 +39,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             self.index.find(
                 "Software engineer since the 2000s. "
-                "Building in Rust, betting on the maker.<br/>"
+                "Building mostly in Rust, TypeScript and C, betting on the maker.<br/>"
             ),
             -1,
         )
