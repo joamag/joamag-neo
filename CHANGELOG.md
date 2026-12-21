@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [1.9.0] - 2026-12-21
+
+### Added
+
 * Topics for blog posts, shown as hashtags that list every post on the same topic
 * Post topics shared with search engines and link previews
 * Rich link previews for blog posts, with their title, summary and a card image
@@ -20,10 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Search results and social previews now open with the new punch line
 * Tighter line spacing in blog posts, a little tighter still on phones
 * Home page now mentions building in TypeScript and C, alongside Rust
-
-### Fixed
-
-*
 
 ## [1.8.0] - 2026-12-21
 
