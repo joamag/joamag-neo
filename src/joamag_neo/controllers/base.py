@@ -10,7 +10,7 @@ POSTS = [
         summary="AI is merging the product manager, the designer and the engineer back into one role, the maker. Why it is happening, and what it means for engineers, PMs and companies.",
         date="21-12-2026",
         minutes=4,
-        topics=["ai-processes", "software-development-lifecycle", "opinion"],
+        topics=["ai-processes", "software-development-lifecycle", "opinion", "ai"],
         card="images/cards/the-return-of-the-maker.png",
         published=True,
     )
