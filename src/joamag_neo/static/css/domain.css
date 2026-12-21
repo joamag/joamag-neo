@@ -81,6 +81,41 @@ body.simplified .header a.simple:hover {
     color: #4078c0;
 }
 
+body.simplified .topics {
+    column-gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+body.simplified .blog .topics {
+    column-gap: 12px;
+    margin-top: 1px;
+}
+
+body.simplified .header .topics {
+    margin: -16px 0px 30px 0px;
+}
+
+body.simplified .title .topics {
+    margin: -9px 0px 30px 0px;
+}
+
+body.simplified .topics a.topic {
+    color: #767676;
+    white-space: nowrap;
+}
+
+body.simplified .topics a.topic.active {
+    color: #000000;
+    font-weight: 600;
+}
+
+body.simplified .topics a.topic:hover {
+    color: #4078c0;
+}
+
 body.simplified .menu {
     background: rgba(255, 255, 255, 0.55);
     border-radius: 12px 12px 12px 12px;
@@ -324,6 +359,18 @@ body.simplified .footer-container .social svg {
     body.simplified .blog a.simple:hover,
     body.simplified .header a.simple:hover {
         border-bottom: 1px solid #ffffff;
+        color: #ffffff;
+    }
+
+    body.simplified .topics a.topic {
+        color: #b3b3b3;
+    }
+
+    body.simplified .topics a.topic.active {
+        color: #ffffff;
+    }
+
+    body.simplified .topics a.topic:hover {
         color: #ffffff;
     }
 

@@ -8,6 +8,9 @@
 <meta property="og:image:width" content="256" />
 <meta property="og:image:height" content="256" />
 <meta property="og:image:alt" content="{{ name }}" />
+{% for tag in tags %}
+<meta property="article:tag" content="{{ tag }}" />
+{% endfor %}
 <meta property="business:contact_data:street_address" content="{{ street_address }}" />
 <meta property="business:contact_data:locality" content="{{ locality }}" />
 <meta property="business:contact_data:postal_code" content="{{ postal_code }}" />
