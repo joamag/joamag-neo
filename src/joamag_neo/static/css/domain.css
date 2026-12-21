@@ -45,8 +45,12 @@ body.simplified {
 
 body.simplified .blog p {
     font-size: 15px;
-    line-height: 30px;
+    line-height: 26px;
     margin: 23px 0px 23px 0px;
+}
+
+body.mobile-s.simplified .blog p {
+    line-height: 24px;
 }
 
 body.simplified .header p {

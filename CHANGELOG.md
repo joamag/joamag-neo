@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * New punch line on the home page, set apart from the professional details
 * Search results and social previews now open with the new punch line
+* Tighter line spacing in blog posts, a little tighter still on phones
 
 ### Fixed
 
