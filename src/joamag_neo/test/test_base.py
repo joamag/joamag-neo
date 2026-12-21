@@ -345,7 +345,9 @@ class BaseTest(unittest.TestCase):
             ),
             -1,
         )
-        self.assertNotEqual(result.find("<time>21-12-2026</time>"), -1)
+        self.assertNotEqual(
+            result.find("<time>21-12-2026</time> &middot; 4 min read"), -1
+        )
         self.assertEqual(result.count('<p class="highlight">'), 1)
         self.assertEqual(result.find('href="/post"'), -1)
         self.assertEqual(result.find("Telegram"), -1)
@@ -406,6 +408,10 @@ class BaseTest(unittest.TestCase):
         )
         self.assertEqual(result.find("A draft"), -1)
         self.assertEqual(result.find("/blog/a-draft"), -1)
+
+        # a post with no reading time only shows its date
+        self.assertNotEqual(re.search("<time>28-12-2026</time>\\s*</p>", result), None)
+        self.assertEqual(result.count("min read"), 1)
 
     def test_blog_topics(self):
         controller = self.app.get_controller("BaseController")
