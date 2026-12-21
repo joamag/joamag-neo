@@ -2,7 +2,9 @@
 # -*- coding: utf-8 -*-
 
 import re
+import sys
 import json
+import logging
 import unittest
 
 import appier
@@ -293,7 +295,12 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.data.find("<h1>Experience</h1>".encode("utf-8")), -1)
 
     def test_blog(self):
-        result = self.app.template("blog.html.tpl", mode="simplified narrow center")
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "blog.html.tpl",
+            mode="simplified narrow center",
+            posts=controller._published(),
+        )
 
         self.assertNotEqual(result.find('<section class="header">'), -1)
         self.assertNotEqual(result.find("<h1>Blog</h1>"), -1)
@@ -304,12 +311,202 @@ class BaseTest(unittest.TestCase):
             result.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
         )
         self.assertEqual(result.find("Amplemarket"), -1)
+        self.assertNotEqual(
+            result.find(
+                'href="/blog/the-return-of-the-maker">The return of the maker</a>'
+            ),
+            -1,
+        )
+        self.assertNotEqual(result.find("<time>21-12-2026</time>"), -1)
+        self.assertEqual(result.count('<p class="highlight">'), 1)
+        self.assertEqual(result.find('href="/post"'), -1)
+        self.assertEqual(result.find("Telegram"), -1)
+        self.assertEqual(result.find("FLAN-T5"), -1)
 
-    def test_post(self):
-        result = self.app.template("post.html.tpl", mode="simplified narrow center")
+    def test_blog_route(self):
+        result = self.app.get("/blog")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(result.data.find("<h1>Blog</h1>".encode("utf-8")), -1)
+        self.assertEqual(result.data.count('<p class="highlight">'.encode("utf-8")), 1)
+
+    def test_blog_draft(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("the-return-of-the-maker")
+        post["published"] = False
+        try:
+            result = self.app.get("/blog")
+        finally:
+            post["published"] = True
+
+        self.assertEqual(result.code, 200)
+        self.assertEqual(
+            result.data.find("The return of the maker".encode("utf-8")), -1
+        )
+        self.assertEqual(result.data.count('<p class="highlight">'.encode("utf-8")), 0)
+
+    def test_blog_multiple(self):
+        controller = self.app.get_controller("BaseController")
+        posts = sys.modules[controller.__module__].POSTS
+        posts.insert(
+            0,
+            dict(
+                slug="the-next-one",
+                title="The next one",
+                date="28-12-2026",
+                published=True,
+            ),
+        )
+        posts.insert(
+            0, dict(slug="a-draft", title="A draft", date="30-12-2026", published=False)
+        )
+        try:
+            result = self.app.template(
+                "blog.html.tpl",
+                mode="simplified narrow center",
+                posts=controller._published(),
+            )
+        finally:
+            del posts[:2]
+
+        self.assertEqual(result.count('<p class="highlight">'), 2)
+        self.assertNotEqual(
+            result.find('href="/blog/the-next-one">The next one</a>'), -1
+        )
+        self.assertEqual(
+            result.find("The next one") < result.find("The return of the maker"), True
+        )
+        self.assertEqual(result.find("A draft"), -1)
+        self.assertEqual(result.find("/blog/a-draft"), -1)
+
+    def test_blog_post(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=controller._post("the-return-of-the-maker"),
+        )
 
         self.assertNotEqual(result.find('<section class="title">'), -1)
         self.assertNotEqual(result.find('<script type="application/ld+json">'), -1)
+        self.assertNotEqual(result.find("<h1>The return of the maker</h1>"), -1)
+        self.assertNotEqual(result.find("<h4>21-12-2026</h4>"), -1)
+        self.assertNotEqual(
+            result.find("<title>João Magalhães - The return of the maker</title>"), -1
+        )
+        self.assertEqual(result.count("<h2>"), 6)
+        self.assertNotEqual(result.find("<h2>Back to the origins</h2>"), -1)
+        self.assertNotEqual(result.find('class="simple active" href="/blog"'), -1)
+        self.assertEqual(result.find("ChatGPT"), -1)
+        self.assertEqual(result.find("blog/001/"), -1)
+
+    def test_blog_post_secure(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=controller._post("the-return-of-the-maker"),
+        )
+
+        self.assertEqual(result.find('href="http://'), -1)
+        self.assertEqual(result.find('href="//'), -1)
+        self.assertEqual(result.find('src="//'), -1)
+
+        unsafe = re.findall('target="_blank"(?![^>]*rel="noopener")', result)
+        self.assertEqual(len(unsafe), 0)
+
+    def test_blog_post_route(self):
+        result = self.app.get("/blog/the-return-of-the-maker")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find("<h1>The return of the maker</h1>".encode("utf-8")), -1
+        )
+
+    def test_blog_post_unknown(self):
+        result = self.app.get("/blog/unknown")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/The-Return-Of-The-Maker")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/..%2Fpartials%2Flayout")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/the-return-of-the-maker/extra")
+        self.assertEqual(result.code, 404)
+
+    def test_blog_post_draft(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("the-return-of-the-maker")
+        post["published"] = False
+        level = self.app.level
+        try:
+            self.app.level = logging.DEBUG
+            preview = self.app.get("/blog/the-return-of-the-maker")
+            self.app.level = logging.INFO
+            result = self.app.get("/blog/the-return-of-the-maker")
+        finally:
+            self.app.level = level
+            post["published"] = True
+
+        self.assertEqual(preview.code, 200)
+        self.assertNotEqual(
+            preview.data.find("<h1>The return of the maker</h1>".encode("utf-8")), -1
+        )
+        self.assertEqual(result.code, 404)
+        self.assertNotEqual(
+            result.data.find("<h1>Page Not Found</h1>".encode("utf-8")), -1
+        )
+        self.assertEqual(
+            result.data.find("The return of the maker".encode("utf-8")), -1
+        )
+
+    def test_post(self):
+        result = self.app.get("/post")
+
+        self.assertEqual(result.code, 303)
+        self.assertEqual(
+            result.headers.get("Location").endswith("/blog/the-return-of-the-maker"),
+            True,
+        )
+
+    def test_post_latest(self):
+        controller = self.app.get_controller("BaseController")
+        posts = sys.modules[controller.__module__].POSTS
+        posts.insert(
+            0,
+            dict(
+                slug="the-next-one",
+                title="The next one",
+                date="28-12-2026",
+                published=True,
+            ),
+        )
+        posts.insert(
+            0, dict(slug="a-draft", title="A draft", date="30-12-2026", published=False)
+        )
+        try:
+            result = self.app.get("/post")
+        finally:
+            del posts[:2]
+
+        self.assertEqual(result.code, 303)
+        self.assertEqual(
+            result.headers.get("Location").endswith("/blog/the-next-one"), True
+        )
+
+    def test_post_draft(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("the-return-of-the-maker")
+        post["published"] = False
+        try:
+            result = self.app.get("/post")
+        finally:
+            post["published"] = True
+
+        self.assertEqual(result.code, 404)
+        self.assertEqual(result.headers.get("Location"), None)
 
     def test_projects(self):
         result = self.app.template("projects.html.tpl", mode="simplified narrow center")

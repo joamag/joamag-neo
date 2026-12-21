@@ -9,11 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* First blog post, "The return of the maker"
+* Support for multiple blog posts, each with its own address
+* Unpublished posts, kept off the blog until they are ready
 
 ### Changed
 
-*
+* Blog no longer lists the placeholder posts
+* Old post address now opens the latest post
+* Post titles now shown in the browser tab
+* Tests now also run on Python 3.15
 
 ### Fixed
 
