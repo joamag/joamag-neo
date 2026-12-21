@@ -3,11 +3,20 @@
 {% set type = "article" %}
 {% set tags = post.topics|default([], True)|map("replace", "-", " ")|list %}
 {% set keywords = tags|join(",") %}
+{% set headline = post.title %}
+{% set description = post.summary %}
+{% set image = post.card %}
+{% set image_width = 1200 if post.card else none %}
+{% set image_height = 630 if post.card else none %}
+{% set image_alt = "%s: %s" % (post.title, post.summary) if post.card else none %}
+{% set twitter_card = "summary_large_image" if post.card else none %}
+{% set published = post.date.split("-")|reverse|join("-") %}
+{% set reading = "%d min read" % post.minutes if post.minutes else none %}
 {% block content %}
     {{ menu("blog") }}
     <section class="title">
         <h1>{{ post.title }}</h1>
-        <h4>{{ post.date }}</h4>
+        <h4>{{ post.date }} &middot; {{ name }}{% if post.minutes %} &middot; {{ post.minutes }} min read{% endif %}</h4>
         {% if post.topics %}
             <nav class="topics">
                 {% for tag in post.topics %}

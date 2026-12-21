@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Topics for blog posts, shown as hashtags that list every post on the same topic
 * Post topics shared with search engines and link previews
+* Rich link previews for blog posts, with their title, summary and a card image
+* Post pages now show the author and the reading time next to the date
 
 ### Changed
 

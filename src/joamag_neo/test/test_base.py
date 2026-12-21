@@ -583,7 +583,12 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find('<section class="title">'), -1)
         self.assertNotEqual(result.find('<script type="application/ld+json">'), -1)
         self.assertNotEqual(result.find("<h1>The return of the maker</h1>"), -1)
-        self.assertNotEqual(result.find("<h4>21-12-2026</h4>"), -1)
+        self.assertNotEqual(
+            result.find(
+                "<h4>21-12-2026 &middot; João Magalhães &middot; 4 min read</h4>"
+            ),
+            -1,
+        )
         self.assertNotEqual(
             result.find("<title>João Magalhães - The return of the maker</title>"), -1
         )
@@ -602,7 +607,10 @@ class BaseTest(unittest.TestCase):
         )
 
         self.assertNotEqual(
-            re.search('<h4>21-12-2026</h4>\\s*<nav class="topics">', result), None
+            re.search(
+                '<h4>21-12-2026 &middot; [^<]*</h4>\\s*<nav class="topics">', result
+            ),
+            None,
         )
         self.assertNotEqual(
             result.find(
@@ -652,6 +660,108 @@ class BaseTest(unittest.TestCase):
             result.find('name="keywords" content="software development,'), -1
         )
 
+    def test_blog_post_metadata(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=controller._post("the-return-of-the-maker"),
+        )
+
+        self.assertNotEqual(
+            result.find('property="og:title" content="The return of the maker"'), -1
+        )
+        self.assertNotEqual(
+            result.find('name="twitter:title" content="The return of the maker"'), -1
+        )
+        self.assertNotEqual(
+            result.find('property="og:site_name" content="João Magalhães"'), -1
+        )
+        self.assertNotEqual(
+            result.find(
+                'name="description" content="AI is merging the product manager, '
+                "the designer and the engineer back into one role, the maker."
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find('name="twitter:card" content="summary_large_image"'), -1
+        )
+        self.assertEqual(
+            result.count("/static/images/cards/the-return-of-the-maker.png"), 3
+        )
+        self.assertEqual(result.find("avatar_neo.png"), result.rfind("avatar_neo.png"))
+        self.assertNotEqual(result.find('property="og:image:width" content="1200"'), -1)
+        self.assertNotEqual(result.find('property="og:image:height" content="630"'), -1)
+        self.assertNotEqual(
+            result.find(
+                'name="twitter:image:alt" content="The return of the maker: AI is merging'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find('property="article:published_time" content="2026-12-21"'), -1
+        )
+        self.assertNotEqual(
+            result.find('name="twitter:data1" content="João Magalhães"'), -1
+        )
+        self.assertNotEqual(
+            result.find('name="twitter:data2" content="4 min read"'), -1
+        )
+
+        schemas = [
+            json.loads(match)
+            for match in re.findall(
+                '<script type="application/ld\\+json">(.*?)</script>', result, re.DOTALL
+            )
+        ]
+        self.assertEqual(
+            [schema["@type"] for schema in schemas], ["Person", "BlogPosting"]
+        )
+        self.assertEqual(schemas[1]["headline"], "The return of the maker")
+        self.assertEqual(schemas[1]["datePublished"], "2026-12-21")
+        self.assertEqual(schemas[1]["author"]["name"], "João Magalhães")
+        self.assertEqual(len(schemas[1]["keywords"]), 3)
+        self.assertEqual(
+            schemas[1]["url"].endswith("/blog/the-return-of-the-maker"), True
+        )
+        self.assertEqual(
+            schemas[1]["image"].endswith("/images/cards/the-return-of-the-maker.png"),
+            True,
+        )
+
+        self.assertNotEqual(
+            self.index.find('name="twitter:card" content="summary"'), -1
+        )
+        self.assertNotEqual(
+            self.index.find('property="og:title" content="João Magalhães"'), -1
+        )
+        self.assertEqual(self.index.find("BlogPosting"), -1)
+        self.assertEqual(self.index.find("article:published_time"), -1)
+        self.assertEqual(self.index.find("twitter:label1"), -1)
+
+        post = dict(controller._post("the-return-of-the-maker"))
+        del post["summary"], post["minutes"], post["card"]
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=post,
+        )
+
+        self.assertNotEqual(
+            result.find('property="og:title" content="The return of the maker"'), -1
+        )
+        self.assertNotEqual(result.find('name="twitter:card" content="summary"'), -1)
+        self.assertNotEqual(result.find('property="og:image:width" content="256"'), -1)
+        self.assertNotEqual(
+            result.find('name="description" content="Old-school software engineer'), -1
+        )
+        self.assertEqual(result.find("/images/cards/"), -1)
+        self.assertEqual(result.find("twitter:label1"), -1)
+        self.assertNotEqual(
+            result.find("<h4>21-12-2026 &middot; João Magalhães</h4>"), -1
+        )
+
     def test_blog_post_secure(self):
         controller = self.app.get_controller("BaseController")
         result = self.app.template(
@@ -674,6 +784,13 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             result.data.find("<h1>The return of the maker</h1>".encode("utf-8")), -1
         )
+
+    def test_blog_post_card(self):
+        result = self.app.get("/static/images/cards/the-return-of-the-maker.png")
+
+        self.assertEqual(result.code, 200)
+        self.assertEqual(result.headers.get("Content-Type"), "image/png")
+        self.assertEqual(result.data.startswith(b"\x89PNG"), True)
 
     def test_blog_post_unknown(self):
         result = self.app.get("/blog/unknown")
