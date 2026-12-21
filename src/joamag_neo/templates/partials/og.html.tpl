@@ -3,7 +3,7 @@
 <meta property="og:title" content="{{ headline }}" />
 <meta property="og:description" content="{{ description }}" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:url" content="{{ url_for('location', absolute = True) }}" />
+<meta property="og:url" content="{{ canonical|absolute_url if canonical else url_for('location', absolute = True) }}" />
 <meta property="og:image" content="{{ url_for('static', filename = image, absolute = True, touch = False) }}" />
 <meta property="og:image:width" content="{{ image_width }}" />
 <meta property="og:image:height" content="{{ image_height }}" />

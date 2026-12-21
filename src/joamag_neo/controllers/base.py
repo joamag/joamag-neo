@@ -107,17 +107,25 @@ class BaseController(appier.Controller):
         ]
 
     def _post(self, slug):
-        # looks for the post with the provided slug, the template is
-        # only ever resolved from a known post (never from the slug
-        # itself) and unpublished posts are only served in development
-        # mode, so that they can be previewed before being published
+        # looks for the post with the provided slug (or its alias), the
+        # template is only ever resolved from a known post (never from
+        # the slug itself) and unpublished posts are only served in
+        # development mode, so that they can be previewed before being
+        # published
         for post in POSTS:
-            if not post["slug"] == slug:
+            if not post["slug"] == slug and not self._alias(post) == slug:
                 continue
             if not post["published"] and not self.is_devel():
                 break
             return post
         raise appier.NotFoundError(message="Post not found")
+
+    def _alias(self, post):
+        # the alias of a post prefixes its slug with its ISO date, a new
+        # address for the same post (as for bypassing the cache of the
+        # link previews) that keeps the one of the slug as canonical
+        date = datetime.datetime.strptime(post["date"], "%d-%m-%Y")
+        return "%s-%s" % (date.strftime("%Y-%m-%d"), post["slug"])
 
     def _topics(self):
         # counts the published posts under each topic so that the most

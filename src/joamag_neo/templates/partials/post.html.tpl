@@ -12,6 +12,7 @@
 {% set twitter_card = "summary_large_image" if post.card else none %}
 {% set published = post.date.split("-")|reverse|join("-") %}
 {% set reading = "%d min read" % post.minutes if post.minutes else none %}
+{% set canonical = url_for('base.blog_post', slug = post.slug) %}
 {% block content %}
     {{ menu("blog") }}
     <section class="title">
