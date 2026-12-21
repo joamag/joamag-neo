@@ -304,12 +304,33 @@ class BaseTest(unittest.TestCase):
             result.find('rel="noopener" href="https://resume.joao.me/compact"'), -1
         )
         self.assertEqual(result.find("Amplemarket"), -1)
+        self.assertNotEqual(result.find('href="/post">The return of the maker</a>'), -1)
+        self.assertNotEqual(result.find("<time>21-12-2026</time>"), -1)
+        self.assertEqual(result.count('<p class="highlight">'), 1)
+        self.assertEqual(result.find("Telegram"), -1)
+        self.assertEqual(result.find("FLAN-T5"), -1)
 
     def test_post(self):
         result = self.app.template("post.html.tpl", mode="simplified narrow center")
 
         self.assertNotEqual(result.find('<section class="title">'), -1)
         self.assertNotEqual(result.find('<script type="application/ld+json">'), -1)
+        self.assertNotEqual(result.find("<h1>The return of the maker</h1>"), -1)
+        self.assertNotEqual(result.find("<h4>21-12-2026</h4>"), -1)
+        self.assertEqual(result.count("<h2>"), 6)
+        self.assertNotEqual(result.find("<h2>Back to the origins</h2>"), -1)
+        self.assertNotEqual(result.find('class="simple active" href="/blog"'), -1)
+        self.assertEqual(result.find("ChatGPT"), -1)
+        self.assertEqual(result.find("blog/001/"), -1)
+        self.assertEqual(result.find('href="http://'), -1)
+
+    def test_post_route(self):
+        result = self.app.get("/post")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find("<h1>The return of the maker</h1>".encode("utf-8")), -1
+        )
 
     def test_projects(self):
         result = self.app.template("projects.html.tpl", mode="simplified narrow center")

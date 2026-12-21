@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* First blog post, "The return of the maker"
 
 ### Changed
 
-*
+* Blog no longer lists the placeholder posts
 
 ### Fixed
 
