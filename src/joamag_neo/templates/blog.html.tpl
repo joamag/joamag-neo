@@ -15,9 +15,11 @@
         {% else %}
             <p class="condensed">
                 Occasional writing about software, side projects and the odd experiment
-                that got out of hand.<br/>
+                that got out of hand, from old-school engineering to building the
+                new-school way with AI.<br/>
                 Nothing on a schedule, just whatever turned out interesting enough
-                to be worth writing down.<br/>
+                to be worth writing down, usually after building it, shipping it and
+                living with it for a while.<br/>
                 Follow along through the <a class="simple" href="{{ url_for('base.blog_atom') }}">Atom</a>
                 or <a class="simple" href="{{ url_for('base.blog_rss') }}">RSS</a> feed.
             </p>

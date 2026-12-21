@@ -383,6 +383,22 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.count('<p class="highlight">'), 1)
         self.assertNotEqual(
             re.search(
+                "the odd experiment\\s+that got out of hand, from old-school "
+                "engineering to building the\\s+new-school way with AI\\.<br/>",
+                result,
+            ),
+            None,
+        )
+        self.assertNotEqual(
+            re.search(
+                "to be worth writing down, usually after building it, shipping it "
+                "and\\s+living with it for a while\\.<br/>",
+                result,
+            ),
+            None,
+        )
+        self.assertNotEqual(
+            re.search(
                 'Follow along through the <a class="simple" '
                 'href="/blog/feed.atom">Atom</a>\\s+or <a class="simple" '
                 'href="/blog/feed.rss">RSS</a> feed\\.',
