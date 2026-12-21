@@ -35,6 +35,7 @@
             {% include "partials/og.html.tpl" %}
             {% include "partials/twitter.html.tpl" %}
             {% include "partials/schema.html.tpl" %}
+            {% include "partials/feeds.html.tpl" %}
             <title>{{ title }}{% block title %}{% endblock %}</title>
         {% endblock %}
     </head>

@@ -6,7 +6,7 @@ The new website for João Magalhães.
 
 * Built on top of [Appier](https://github.com/hivesolutions/appier)
 * Cool and typographic based UI
-* Blog support out of the box
+* Blog support out of the box, with Atom and RSS feeds
 * Easy to maintain and evolve
 
 ## Configuration

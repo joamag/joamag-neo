@@ -6,6 +6,7 @@ import sys
 import json
 import logging
 import unittest
+import xml.etree.ElementTree
 
 import appier
 
@@ -272,6 +273,37 @@ class BaseTest(unittest.TestCase):
         )
         self.assertNotEqual(self.index.find('name="twitter:image:alt"'), -1)
 
+    def test_index_feeds(self):
+        self.assertNotEqual(
+            self.index.find(
+                '<link rel="alternate" type="application/atom+xml" '
+                'title="João Magalhães - Blog (Atom)" href="/blog/feed.atom" />'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            self.index.find(
+                '<link rel="alternate" type="application/rss+xml" '
+                'title="João Magalhães - Blog (RSS)" href="/blog/feed.rss" />'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            self.index.find('href="/blog/feed.rss" aria-label="RSS feed"'), -1
+        )
+        self.assertEqual(self.index.find("?topic="), -1)
+
+        appier.conf_s("FEATURES", ["about", "experience", "projects", "resume"])
+        try:
+            result = self.app.template(
+                "index.html.tpl", mode="simplified narrow center"
+            )
+        finally:
+            appier.conf_r("FEATURES")
+
+        self.assertEqual(result.find("/blog/feed."), -1)
+        self.assertEqual(result.find('aria-label="RSS feed"'), -1)
+
     def test_experience(self):
         result = self.app.template(
             "experience.html.tpl", mode="simplified narrow center"
@@ -349,6 +381,33 @@ class BaseTest(unittest.TestCase):
             result.find("<time>21-12-2026</time> &middot; 4 min read"), -1
         )
         self.assertEqual(result.count('<p class="highlight">'), 1)
+        self.assertNotEqual(
+            re.search(
+                "the odd experiment\\s+that got out of hand, from old-school "
+                "engineering to building the\\s+new-school way with AI\\.\\s+</p>",
+                result,
+            ),
+            None,
+        )
+        self.assertNotEqual(
+            re.search(
+                "to be worth writing down, usually after building it, shipping it "
+                "and\\s+living with it for a while\\.\\s+</p>",
+                result,
+            ),
+            None,
+        )
+        self.assertEqual(result.count('<p class="condensed">'), 3)
+        self.assertNotEqual(
+            re.search(
+                '<p class="condensed">\\s+Follow along through the <a class="simple" '
+                'href="/blog/feed.atom">Atom</a>\\s+or <a class="simple" '
+                'href="/blog/feed.rss">RSS</a> feed\\.',
+                result,
+            ),
+            None,
+        )
+        self.assertEqual(result.find("/blog/feed.atom?topic="), -1)
         self.assertEqual(result.find('href="/post"'), -1)
         self.assertEqual(result.find("Telegram"), -1)
         self.assertEqual(result.find("FLAN-T5"), -1)
@@ -466,6 +525,38 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.count('<p class="highlight">'), 1)
         self.assertEqual(result.find("Occasional writing about software"), -1)
 
+        # the posts of the topic can be followed through its own feeds,
+        # that are also announced to the browsers and the feed readers
+        self.assertNotEqual(
+            re.search(
+                "Show all posts</a>, or follow #opinion\\s+through its "
+                '<a class="simple" href="/blog/feed.atom\\?topic=opinion">Atom</a>'
+                '\\s+or <a class="simple" href="/blog/feed.rss\\?topic=opinion">'
+                "RSS</a> feed\\.",
+                result,
+            ),
+            None,
+        )
+        self.assertNotEqual(
+            result.find(
+                'title="João Magalhães - Blog - #opinion (Atom)" '
+                'href="/blog/feed.atom?topic=opinion"'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find(
+                'title="João Magalhães - Blog - #opinion (RSS)" '
+                'href="/blog/feed.rss?topic=opinion"'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find('title="João Magalhães - Blog (Atom)" href="/blog/feed.atom"'),
+            -1,
+        )
+        self.assertEqual(result.find("Follow along through"), -1)
+
     def test_blog_topic_route(self):
         result = self.app.get("/blog?topic=ai-processes")
 
@@ -579,6 +670,264 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.data.find('<nav class="topics">'.encode("utf-8")), -1)
         self.assertEqual(topic.code, 404)
         self.assertEqual(topic.data.find("The return of the maker".encode("utf-8")), -1)
+
+    def test_blog_atom(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("the-return-of-the-maker")
+        result = self.app.template("atom.xml.tpl", posts=[controller._entry(post)])
+        feed = xml.etree.ElementTree.fromstring(result)
+
+        self.assertEqual(
+            result.startswith('<?xml version="1.0" encoding="utf-8"?>'), True
+        )
+        self.assertEqual(feed.tag, "{http://www.w3.org/2005/Atom}feed")
+        self.assertNotEqual(result.find("<title>João Magalhães - Blog</title>"), -1)
+        self.assertNotEqual(
+            result.find(
+                '<link rel="self" type="application/atom+xml" '
+                'href="http://localhost:8080/blog/feed.atom" />'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find("<id>http://localhost:8080/blog/the-return-of-the-maker</id>"),
+            -1,
+        )
+        self.assertEqual(
+            result.count("<updated>2026-12-21T00:00:00+00:00</updated>"), 2
+        )
+        self.assertNotEqual(
+            result.find("<published>2026-12-21T00:00:00+00:00</published>"), -1
+        )
+        self.assertEqual(result.count("<entry>"), 1)
+        self.assertEqual(result.count("<category "), 4)
+        self.assertNotEqual(result.find('<category term="ai" />'), -1)
+        self.assertNotEqual(result.find("<summary>AI is merging the product"), -1)
+        self.assertNotEqual(
+            result.find(
+                '<media:thumbnail url="http://localhost:8080/static/images/cards/'
+                'the-return-of-the-maker.png" width="1200" height="630" />'
+            ),
+            -1,
+        )
+
+        # the post is carried in full, escaped as HTML and without the
+        # layout of the page, while the shared post is left unchanged
+        content = feed.find(
+            "{http://www.w3.org/2005/Atom}entry/{http://www.w3.org/2005/Atom}content"
+        )
+        self.assertEqual(content.get("type"), "html")
+        self.assertEqual(content.text.startswith("<p>"), True)
+        self.assertEqual(content.text.endswith("</p>"), True)
+        self.assertEqual(content.text.count("<h2>"), 6)
+        self.assertNotEqual(content.text.find("<h2>Back to the origins</h2>"), -1)
+        self.assertNotEqual(result.find("&lt;h2&gt;Back to the origins&lt;/h2&gt;"), -1)
+        self.assertEqual(content.text.find("<h1>"), -1)
+        self.assertEqual(content.text.find('class="menu"'), -1)
+        self.assertEqual(content.text.find("<meta "), -1)
+        self.assertEqual("content" in post, False)
+        self.assertEqual("updated" in post, False)
+
+    def test_blog_atom_route(self):
+        result = self.app.get("/blog/feed.atom")
+
+        self.assertEqual(result.code, 200)
+        self.assertEqual(result.headers.get("Content-Type"), "application/atom+xml")
+        self.assertEqual(result.data.count("<entry>".encode("utf-8")), 1)
+        self.assertEqual(
+            xml.etree.ElementTree.fromstring(result.data).tag,
+            "{http://www.w3.org/2005/Atom}feed",
+        )
+
+        result = self.app.get("/blog/feed.xml")
+        self.assertEqual(result.code, 404)
+
+    def test_blog_atom_topic(self):
+        result = self.app.get("/blog/feed.atom?topic=ai")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find(
+                "<title>João Magalhães - Blog - #ai</title>".encode("utf-8")
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.data.find('/blog/feed.atom?topic=ai" />'.encode("utf-8")), -1
+        )
+        self.assertEqual(result.data.count("<entry>".encode("utf-8")), 1)
+
+        result = self.app.get("/blog/feed.atom?topic=")
+        self.assertEqual(result.code, 200)
+        self.assertEqual(result.data.find("?topic=".encode("utf-8")), -1)
+        self.assertNotEqual(
+            result.data.find("<title>João Magalhães - Blog</title>".encode("utf-8")),
+            -1,
+        )
+
+        result = self.app.get("/blog/feed.atom?topic=unknown")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog/feed.atom?topic=AI")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get(
+            "/blog/feed.atom?topic=%3Cscript%3Ealert(1)%3C%2Fscript%3E"
+        )
+        self.assertEqual(result.code, 404)
+        self.assertEqual(result.data.find("<script>alert(1)".encode("utf-8")), -1)
+
+    def test_blog_atom_multiple(self):
+        controller = self.app.get_controller("BaseController")
+        posts = sys.modules[controller.__module__].POSTS
+
+        # every post needs a template, so the extra ones take the one of
+        # the existing post, each of them with its own title and date
+        posts.insert(
+            0,
+            dict(
+                slug="the-return-of-the-maker",
+                title="The next one",
+                date="28-12-2026",
+                topics=["opinion"],
+                published=True,
+            ),
+        )
+        posts.insert(
+            0,
+            dict(
+                slug="the-return-of-the-maker",
+                title="A draft",
+                date="30-12-2026",
+                topics=["drafts"],
+                published=False,
+            ),
+        )
+        try:
+            result = self.app.get("/blog/feed.atom")
+            topic = self.app.get("/blog/feed.atom?topic=ai")
+            draft = self.app.get("/blog/feed.atom?topic=drafts")
+        finally:
+            del posts[:2]
+
+        data = result.data.decode("utf-8")
+        self.assertEqual(result.code, 200)
+        self.assertEqual(data.count("<entry>"), 2)
+        self.assertEqual(
+            data.find("The next one") < data.find("The return of the maker"), True
+        )
+        self.assertEqual(
+            data.find("<updated>2026-12-28T00:00:00+00:00</updated>")
+            < data.find("<entry>"),
+            True,
+        )
+        self.assertEqual(data.find("A draft"), -1)
+        self.assertEqual(data.find("2026-12-30"), -1)
+
+        # a post with no summary or card simply leaves them out
+        self.assertEqual(data.count("<summary>"), 1)
+        self.assertEqual(data.count("<media:thumbnail "), 1)
+
+        self.assertEqual(topic.code, 200)
+        self.assertEqual(topic.data.count("<entry>".encode("utf-8")), 1)
+        self.assertEqual(topic.data.find("The next one".encode("utf-8")), -1)
+        self.assertEqual(draft.code, 404)
+
+    def test_blog_atom_draft(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("the-return-of-the-maker")
+        post["published"] = False
+        level = self.app.level
+        try:
+            # not even in development mode a draft is carried by the feeds,
+            # as these are read by the feed readers and never previewed
+            self.app.level = logging.DEBUG
+            result = self.app.get("/blog/feed.atom")
+            topic = self.app.get("/blog/feed.atom?topic=opinion")
+        finally:
+            self.app.level = level
+            post["published"] = True
+
+        self.assertEqual(result.code, 404)
+        self.assertEqual(
+            result.data.find("The return of the maker".encode("utf-8")), -1
+        )
+        self.assertEqual(topic.code, 404)
+        self.assertEqual(topic.data.find("The return of the maker".encode("utf-8")), -1)
+
+    def test_blog_rss(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "rss.xml.tpl",
+            posts=[controller._entry(post) for post in controller._published()],
+        )
+        feed = xml.etree.ElementTree.fromstring(result)
+
+        self.assertEqual(
+            result.startswith('<?xml version="1.0" encoding="utf-8"?>'), True
+        )
+        self.assertEqual(feed.tag, "rss")
+        self.assertEqual(feed.get("version"), "2.0")
+        self.assertNotEqual(result.find("<title>João Magalhães - Blog</title>"), -1)
+        self.assertNotEqual(result.find("<link>http://localhost:8080/blog</link>"), -1)
+        self.assertNotEqual(
+            result.find(
+                '<atom:link rel="self" type="application/rss+xml" '
+                'href="http://localhost:8080/blog/feed.rss" />'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find(
+                "<lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>"
+            ),
+            -1,
+        )
+        self.assertEqual(result.count("<item>"), 1)
+        self.assertNotEqual(
+            result.find(
+                '<guid isPermaLink="true">'
+                "http://localhost:8080/blog/the-return-of-the-maker</guid>"
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find("<pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>"), -1
+        )
+        self.assertNotEqual(result.find("<dc:creator>João Magalhães</dc:creator>"), -1)
+        self.assertEqual(result.count("<category>"), 4)
+        self.assertNotEqual(result.find("<category>ai</category>"), -1)
+        self.assertNotEqual(result.find("<description>AI is merging the product"), -1)
+        self.assertNotEqual(result.find("<media:thumbnail "), -1)
+
+        # the post is carried in full and escaped, next to its summary
+        content = feed.find(
+            "channel/item/{http://purl.org/rss/1.0/modules/content/}encoded"
+        )
+        self.assertEqual(content.text.startswith("<p>"), True)
+        self.assertEqual(content.text.count("<h2>"), 6)
+        self.assertEqual(content.text.find("<h1>"), -1)
+        self.assertNotEqual(result.find("&lt;h2&gt;Back to the origins&lt;/h2&gt;"), -1)
+
+    def test_blog_rss_route(self):
+        result = self.app.get("/blog/feed.rss")
+
+        self.assertEqual(result.code, 200)
+        self.assertEqual(result.headers.get("Content-Type"), "application/rss+xml")
+        self.assertEqual(result.data.count("<item>".encode("utf-8")), 1)
+        self.assertEqual(xml.etree.ElementTree.fromstring(result.data).tag, "rss")
+
+        result = self.app.get("/blog/feed.rss?topic=opinion")
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find(
+                "<title>João Magalhães - Blog - #opinion</title>".encode("utf-8")
+            ),
+            -1,
+        )
+
+        result = self.app.get("/blog/feed.rss?topic=unknown")
+        self.assertEqual(result.code, 404)
 
     def test_blog_post(self):
         controller = self.app.get_controller("BaseController")
@@ -773,6 +1122,23 @@ class BaseTest(unittest.TestCase):
             result.find("<h4>21-12-2026 &middot; João Magalhães</h4>"), -1
         )
 
+    def test_blog_post_feed(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            feed=True,
+            post=controller._post("the-return-of-the-maker"),
+        )
+
+        self.assertEqual(result.strip().startswith("<p>"), True)
+        self.assertEqual(result.strip().endswith("</p>"), True)
+        self.assertEqual(result.count("<h2>"), 6)
+        self.assertEqual(result.find("<html"), -1)
+        self.assertEqual(result.find("<h1>"), -1)
+        self.assertEqual(result.find('<section class="title">'), -1)
+        self.assertEqual(result.find('class="menu"'), -1)
+        self.assertEqual(result.find("<meta "), -1)
+
     def test_blog_post_secure(self):
         controller = self.app.get_controller("BaseController")
         result = self.app.template(
@@ -924,6 +1290,12 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find("technology enthusiast"), -1)
         self.assertNotEqual(result.find("## Pages"), -1)
         self.assertNotEqual(result.find("- [Experience]("), -1)
+        self.assertNotEqual(
+            result.find("- [Atom feed](http://localhost:8080/blog/feed.atom): "), -1
+        )
+        self.assertNotEqual(
+            result.find("- [RSS feed](http://localhost:8080/blog/feed.rss): "), -1
+        )
         self.assertNotEqual(result.find("## Projects"), -1)
         self.assertNotEqual(
             result.find("[Boytacean](https://github.com/joamag/boytacean)"), -1

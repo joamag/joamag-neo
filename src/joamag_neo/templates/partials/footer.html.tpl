@@ -15,5 +15,10 @@
                 </a>
             {% endif %}
         {% endfor %}
+        {% if "blog" in features %}
+            <a href="{{ url_for('base.blog_rss') }}" aria-label="RSS feed" title="RSS feed">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 13.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0-4.5 0zM0 5.5A10.5 10.5 0 0 1 10.5 16H8A8 8 0 0 0 0 8zM0 0A16 16 0 0 1 16 16H13.5A13.5 13.5 0 0 0 0 2.5z"/></svg>
+            </a>
+        {% endif %}
     </span>
 </div>
