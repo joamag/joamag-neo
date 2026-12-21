@@ -405,6 +405,173 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find("A draft"), -1)
         self.assertEqual(result.find("/blog/a-draft"), -1)
 
+    def test_blog_topics(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "blog.html.tpl",
+            mode="simplified narrow center",
+            posts=controller._published(),
+            topics=controller._topics(),
+        )
+
+        self.assertNotEqual(result.find('<nav class="topics">'), -1)
+        self.assertEqual(result.count('<span class="topics">'), 1)
+        self.assertEqual(
+            result.count('href="/blog?topic=ai-processes">#ai-processes</a>'), 2
+        )
+        self.assertEqual(
+            result.count(
+                'href="/blog?topic=software-development-lifecycle">'
+                "#software-development-lifecycle</a>"
+            ),
+            2,
+        )
+        self.assertEqual(result.count('href="/blog?topic=opinion">#opinion</a>'), 2)
+        self.assertEqual(result.find('class="topic active"'), -1)
+        self.assertNotEqual(result.find("Occasional writing about software"), -1)
+        self.assertEqual(result.find("Show all posts"), -1)
+
+    def test_blog_topic(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "blog.html.tpl",
+            mode="simplified narrow center",
+            posts=controller._published(topic="opinion"),
+            topics=controller._topics(),
+            topic="opinion",
+        )
+
+        self.assertNotEqual(
+            re.search("Showing the only post\\s+tagged <b>#opinion</b>\\.", result),
+            None,
+        )
+        self.assertNotEqual(
+            result.find('<a class="simple" href="/blog">Show all posts</a>'), -1
+        )
+        self.assertEqual(
+            result.count(
+                'class="topic active" href="/blog?topic=opinion">#opinion</a>'
+            ),
+            2,
+        )
+        self.assertEqual(result.count('class="topic active"'), 2)
+        self.assertEqual(result.count('<p class="highlight">'), 1)
+        self.assertEqual(result.find("Occasional writing about software"), -1)
+
+    def test_blog_topic_route(self):
+        result = self.app.get("/blog?topic=ai-processes")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find("tagged <b>#ai-processes</b>.".encode("utf-8")), -1
+        )
+        self.assertEqual(result.data.count('<p class="highlight">'.encode("utf-8")), 1)
+        self.assertEqual(result.data.count('class="topic active"'.encode("utf-8")), 2)
+
+        result = self.app.get("/blog?topic=")
+
+        self.assertEqual(result.code, 200)
+        self.assertNotEqual(
+            result.data.find("Occasional writing about software".encode("utf-8")), -1
+        )
+        self.assertEqual(result.data.find('class="topic active"'.encode("utf-8")), -1)
+
+    def test_blog_topic_multiple(self):
+        controller = self.app.get_controller("BaseController")
+        posts = sys.modules[controller.__module__].POSTS
+        posts.insert(
+            0,
+            dict(
+                slug="the-next-one",
+                title="The next one",
+                date="28-12-2026",
+                topics=["opinion", "rust"],
+                published=True,
+            ),
+        )
+        posts.insert(
+            0,
+            dict(slug="untagged", title="Untagged", date="29-12-2026", published=True),
+        )
+        posts.insert(
+            0,
+            dict(
+                slug="a-draft",
+                title="A draft",
+                date="30-12-2026",
+                topics=["opinion", "secret"],
+                published=False,
+            ),
+        )
+        try:
+            topics = controller._topics()
+            result = self.app.template(
+                "blog.html.tpl",
+                mode="simplified narrow center",
+                posts=controller._published(topic="opinion"),
+                topics=topics,
+                topic="opinion",
+            )
+            listing = self.app.template(
+                "blog.html.tpl",
+                mode="simplified narrow center",
+                posts=controller._published(),
+                topics=topics,
+            )
+        finally:
+            del posts[:3]
+
+        self.assertEqual(
+            topics,
+            ["opinion", "ai-processes", "rust", "software-development-lifecycle"],
+        )
+        self.assertNotEqual(
+            re.search("Showing the 2 posts\\s+tagged <b>#opinion</b>\\.", result), None
+        )
+        self.assertEqual(result.count('<p class="highlight">'), 2)
+        self.assertEqual(
+            result.find("The next one") < result.find("The return of the maker"), True
+        )
+        self.assertEqual(result.find("Untagged"), -1)
+        self.assertEqual(result.find("A draft"), -1)
+        self.assertEqual(result.find("#secret"), -1)
+        self.assertNotEqual(result.find('href="/blog?topic=rust">#rust</a>'), -1)
+        self.assertEqual(listing.count('<p class="highlight">'), 3)
+        self.assertEqual(listing.count('<span class="topics">'), 2)
+        self.assertNotEqual(listing.find("Untagged"), -1)
+        self.assertEqual(listing.find("#secret"), -1)
+
+    def test_blog_topic_unknown(self):
+        result = self.app.get("/blog?topic=unknown")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog?topic=Opinion")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog?topic=%23opinion")
+        self.assertEqual(result.code, 404)
+
+        result = self.app.get("/blog?topic=%3Cscript%3Ealert(1)%3C%2Fscript%3E")
+        self.assertEqual(result.code, 404)
+        self.assertEqual(result.data.find("<script>alert(1)".encode("utf-8")), -1)
+
+    def test_blog_topic_draft(self):
+        controller = self.app.get_controller("BaseController")
+        post = controller._post("the-return-of-the-maker")
+        post["published"] = False
+        try:
+            topics = controller._topics()
+            result = self.app.get("/blog")
+            topic = self.app.get("/blog?topic=opinion")
+        finally:
+            post["published"] = True
+
+        self.assertEqual(topics, [])
+        self.assertEqual(result.code, 200)
+        self.assertEqual(result.data.find('<nav class="topics">'.encode("utf-8")), -1)
+        self.assertEqual(topic.code, 404)
+        self.assertEqual(topic.data.find("The return of the maker".encode("utf-8")), -1)
+
     def test_blog_post(self):
         controller = self.app.get_controller("BaseController")
         result = self.app.template(
@@ -425,6 +592,65 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find('class="simple active" href="/blog"'), -1)
         self.assertEqual(result.find("ChatGPT"), -1)
         self.assertEqual(result.find("blog/001/"), -1)
+
+    def test_blog_post_topics(self):
+        controller = self.app.get_controller("BaseController")
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=controller._post("the-return-of-the-maker"),
+        )
+
+        self.assertNotEqual(
+            re.search('<h4>21-12-2026</h4>\\s*<nav class="topics">', result), None
+        )
+        self.assertNotEqual(
+            result.find(
+                '<a class="topic" href="/blog?topic=ai-processes">#ai-processes</a>'
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find(
+                '<a class="topic" href="/blog?topic=software-development-lifecycle">'
+                "#software-development-lifecycle</a>"
+            ),
+            -1,
+        )
+        self.assertNotEqual(
+            result.find('<a class="topic" href="/blog?topic=opinion">#opinion</a>'), -1
+        )
+        self.assertNotEqual(
+            result.find(
+                'name="keywords" content="ai processes,'
+                'software development lifecycle,opinion"'
+            ),
+            -1,
+        )
+        self.assertNotEqual(result.find('property="og:type" content="article"'), -1)
+        self.assertEqual(result.count('property="article:tag"'), 3)
+        self.assertNotEqual(
+            result.find(
+                'property="article:tag" content="software development lifecycle"'
+            ),
+            -1,
+        )
+        self.assertNotEqual(self.index.find('property="og:type" content="website"'), -1)
+        self.assertEqual(self.index.find('property="article:tag"'), -1)
+
+        post = dict(controller._post("the-return-of-the-maker"))
+        del post["topics"]
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=post,
+        )
+
+        self.assertEqual(result.find('<nav class="topics">'), -1)
+        self.assertEqual(result.find('property="article:tag"'), -1)
+        self.assertNotEqual(
+            result.find('name="keywords" content="software development,'), -1
+        )
 
     def test_blog_post_secure(self):
         controller = self.app.get_controller("BaseController")
