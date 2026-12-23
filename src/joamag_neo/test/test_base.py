@@ -313,6 +313,22 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find("/blog/feed."), -1)
         self.assertEqual(result.find('aria-label="RSS feed"'), -1)
 
+    def test_index_favicon(self):
+        self.assertNotEqual(self.index.find("/static/images/favicon.ico"), -1)
+
+        result = self.app.get("/static/images/favicon.ico")
+
+        self.assertEqual(result.code, 200)
+        self.assertEqual(result.data[:4], b"\x00\x00\x01\x00")
+
+        # the sizes come in the entries of 16 bytes that follow the header of
+        # the icon, the one of 256 pixels being represented as zero, and go
+        # from the one of a tab to the ones of the high resolution screens
+        data = bytearray(result.data)
+        sizes = [data[6 + index * 16] or 256 for index in range(data[4])]
+
+        self.assertEqual(sizes, [16, 32, 48, 64, 128, 256])
+
     def test_experience(self):
         result = self.app.template(
             "experience.html.tpl", mode="simplified narrow center"
