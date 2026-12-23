@@ -770,9 +770,9 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(content.get("type"), "html")
         self.assertEqual(content.text.startswith("<p>"), True)
         self.assertEqual(content.text.endswith("</p>"), True)
-        self.assertEqual(content.text.count("<h2>"), 6)
-        self.assertNotEqual(content.text.find("<h2>Back to the origins</h2>"), -1)
-        self.assertNotEqual(result.find("&lt;h2&gt;Back to the origins&lt;/h2&gt;"), -1)
+        self.assertEqual(content.text.count("<h2 "), 6)
+        self.assertNotEqual(content.text.find(">Back to the origins</h2>"), -1)
+        self.assertNotEqual(result.find("&gt;Back to the origins&lt;/h2&gt;"), -1)
         self.assertEqual(content.text.find("<h1>"), -1)
         self.assertEqual(content.text.find('class="menu"'), -1)
         self.assertEqual(content.text.find("<meta "), -1)
@@ -974,9 +974,9 @@ class BaseTest(unittest.TestCase):
             "channel/item/{http://purl.org/rss/1.0/modules/content/}encoded"
         )
         self.assertEqual(content.text.startswith("<p>"), True)
-        self.assertEqual(content.text.count("<h2>"), 6)
+        self.assertEqual(content.text.count("<h2 "), 6)
         self.assertEqual(content.text.find("<h1>"), -1)
-        self.assertNotEqual(result.find("&lt;h2&gt;Back to the origins&lt;/h2&gt;"), -1)
+        self.assertNotEqual(result.find("&gt;Back to the origins&lt;/h2&gt;"), -1)
 
     def test_blog_rss_route(self):
         result = self.app.get("/blog/feed.rss")
@@ -1019,8 +1019,10 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             result.find("<title>João Magalhães - The return of the maker</title>"), -1
         )
-        self.assertEqual(result.count("<h2>"), 6)
-        self.assertNotEqual(result.find("<h2>Back to the origins</h2>"), -1)
+        self.assertEqual(result.count("<h2 "), 6)
+        self.assertNotEqual(
+            result.find('<h2 id="back-to-the-origins">Back to the origins</h2>'), -1
+        )
         self.assertNotEqual(result.find('class="simple active" href="/blog"'), -1)
         self.assertEqual(result.find("ChatGPT"), -1)
         self.assertEqual(result.find("blog/001/"), -1)
@@ -1252,6 +1254,12 @@ class BaseTest(unittest.TestCase):
             )
             self.assertNotEqual(result.find("<h1>%s</h1>" % post["title"]), -1)
 
+            # every section has an address of its own, to be linked by
+            content = result.split('<section class="blog">')[1]
+            anchors = re.findall('<h[2-6] id="([a-z0-9-]+)">', content)
+            self.assertEqual(len(anchors), len(re.findall("<h[2-6]", content)))
+            self.assertEqual(len(anchors), len(set(anchors)))
+
             images = re.findall('(?:src|srcset)="(/static/images/posts/[^"?]+)', result)
             for path in images + ["/static/%s" % post["card"]]:
                 self.assertEqual(self.app.get(path).code, 200)
@@ -1266,7 +1274,7 @@ class BaseTest(unittest.TestCase):
 
         self.assertEqual(result.strip().startswith("<p>"), True)
         self.assertEqual(result.strip().endswith("</p>"), True)
-        self.assertEqual(result.count("<h2>"), 6)
+        self.assertEqual(result.count("<h2 "), 6)
         self.assertEqual(result.find("<html"), -1)
         self.assertEqual(result.find("<h1>"), -1)
         self.assertEqual(result.find('<section class="title">'), -1)
