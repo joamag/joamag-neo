@@ -147,7 +147,7 @@
         </p>
         <h2>Meanwhile, on the NES</h2>
         <p>
-            If you want to see how little a computer really needs, look at the machines that never had much. The NES had 2KB of working memory, and AI is giving it a second life.
+            If you want to see how little a computer really needs, look at the machines that never had much. The NES had an 8-bit processor running at 1.79MHz and 2KB of RAM, and AI is giving it a second life.
         </p>
         <p>
             A friend of mine, Tiago Silva, <a class="simple" href="https://x.com/tiagosilva/status/2133255571201466494" target="_blank" rel="noopener">asked an AI model</a> for a 64KB demo for a modern Mac, and then had it ported to seven older machines, the NES among them. One prompt for each.
@@ -157,12 +157,6 @@
         </p>
         <p>
             The trick is to do the hard work in advance. The island is drawn beforehand from 32 angles, and all of them share the same tiny tiles. Reuse what you have and need less, in a console from the 80s.
-        </p>
-        <p>
-            My favourite, though, goes the wrong way. <a class="simple" href="https://github.com/dbreunig/nesformer" target="_blank" rel="noopener">nesformer</a> runs the processor of the NES inside an AI model. That takes 933MB to stand in for a machine with 2KB, almost half a million times more, and 98% of it is zeros. It plays Super Mario Bros. at least 150 times slower than the real console.
-        </p>
-        <p>
-            In the middle of a memory shortage. I love it.
         </p>
         <h2>So, who wins?</h2>
         <p>
