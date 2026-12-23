@@ -102,6 +102,9 @@
             The servers you were already renting kept their price in June, as long as you didn’t resize them. So the best deal at Hetzner is now the server you already have.
         </p>
         <p>
+            I have an old one there, and AI is constantly squeezing more out of it. On a schedule, it goes through the services that are running, looks at the RAM and the CPU each one uses, and optimizes what it finds. The same old hardware now runs way more services than before, and runs them way better.
+        </p>
+        <p>
             Hetzner didn’t cause the shortage. You’d think the companies that did would be immune to it. They aren’t, and what they do about it falls into three approaches.
         </p>
         <p>
@@ -134,7 +137,7 @@
             I’m not one to throw stones, though. I vibe coded a file manager for Omarchy, and it had a bug: the little icon that follows the mouse when you drag a file could double in size every time I went from one type of file to another.
         </p>
         <p>
-            One day it asked for <a class="simple" href="https://github.com/joamag/omarchy-plugins/pull/27" target="_blank" rel="noopener">39GB of memory</a>. For an icon. At November prices, that’s about $580 of RAM.
+            One day it asked for <a class="simple" href="https://github.com/joamag/omarchy-plugins/pull/27" target="_blank" rel="noopener">39GB of memory</a>. For an icon. At November prices, that’s $580 of RAM.
         </p>
         <p>
             The system said no and took my whole desktop down with it. Omarchy can protect the desktop from a hungry app, but my file manager lives inside the desktop. It couldn’t protect me from myself.
@@ -147,22 +150,16 @@
         </p>
         <h2>Meanwhile, on the NES</h2>
         <p>
-            If you want to see how little a computer really needs, look at the machines that never had much. The NES had 2KB of working memory, and AI is giving it a second life.
+            If you want to see how little a computer really needs, look at the machines that never had much. The NES had an 8-bit processor running at 1.79MHz and 2KB of RAM, and AI is giving it a second life.
         </p>
         <p>
-            One developer <a class="simple" href="https://x.com/tiagosilva/status/2133255571201466494" target="_blank" rel="noopener">asked an AI model</a> for a 64KB demo for a modern Mac, and then had it port the demo to seven older machines, the NES among them. One prompt for each.
+            A friend of mine, Tiago Silva, <a class="simple" href="https://x.com/tiagosilva/status/2133255571201466494" target="_blank" rel="noopener">asked an AI model</a> for a 64KB demo for a modern Mac, and then had it ported to seven older machines, the NES among them. One prompt for each.
         </p>
         <p>
             Then there’s <a class="simple" href="https://www.bxfoundry.com/bx3d/" target="_blank" rel="noopener">BX3D</a>, an early prototype of a 3D engine for the NES. Benj Edwards designed it, and an AI model wrote all the code of the demo: a small island in the style of Super Mario 64, where you can run around and turn the camera. It runs on the original console, with nothing but a cartridge chip from 1990 to help.
         </p>
         <p>
             The trick is to do the hard work in advance. The island is drawn beforehand from 32 angles, and all of them share the same tiny tiles. Reuse what you have and need less, in a console from the 80s.
-        </p>
-        <p>
-            My favourite, though, goes the wrong way. <a class="simple" href="https://github.com/dbreunig/nesformer" target="_blank" rel="noopener">nesformer</a> runs the processor of the NES inside an AI model. That takes 933MB to stand in for a machine with 2KB, almost half a million times more, and 98% of it is zeros. It plays Super Mario Bros. at least 150 times slower than the real console.
-        </p>
-        <p>
-            In the middle of a memory shortage. I love it.
         </p>
         <h2>So, who wins?</h2>
         <p>
