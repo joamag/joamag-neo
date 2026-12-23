@@ -83,7 +83,7 @@
             The graphics card and the processor are the same models in both. For the rest, where the guide changed brands, I took the closest match.
         </p>
         <div class="image-container">
-            <picture><source media="(max-width: 640px)" srcset="{{ url_for('static', filename = 'images/posts/ai-ate-my-ram/charts/price-changes.phone.svg') }}" /><img src="{{ url_for('static', filename = 'images/posts/ai-ate-my-ram/charts/price-changes.svg') }}" alt="Price change of each part between June 2025 and November 2026: memory up 381 dollars (5.1x), graphics card up 320 (1.7x), SSD up 201 (2.3x), cooler up 6, motherboard unchanged, case down 2, power supply down 29 and processor down 36, with the total up 841 (1.6x)" /></picture>
+            <picture><source media="(max-width: 640px)" srcset="{{ url_for('static', filename = 'images/posts/ai-made-my-ram-expensive/charts/price-changes.phone.svg') }}" /><img src="{{ url_for('static', filename = 'images/posts/ai-made-my-ram-expensive/charts/price-changes.svg') }}" alt="Price change of each part between June 2025 and November 2026: memory up 381 dollars (5.1x), graphics card up 320 (1.7x), SSD up 201 (2.3x), cooler up 6, motherboard unchanged, case down 2, power supply down 29 and processor down 36, with the total up 841 (1.6x)" /></picture>
         </div>
         <p>
             Three parts explain the whole increase, and all three have memory chips inside: the RAM, the SSD and the graphics card, which carries 16GB of its own. Together they cost $902 more. Everything else, added up, got $61 cheaper.
@@ -175,6 +175,6 @@
             Do the gains make up for the price? Not yet, and not for everyone. The 0.7% goes to Google, while the $841 goes on the bill of whoever is building a PC this winter.
         </p>
         <p>
-            AI ate my RAM, but it made my hardware better. I’d still like the RAM back.
+            AI made my RAM expensive, but my hardware better. I’d still like the old prices back.
         </p>
 {% endblock %}

@@ -740,11 +740,13 @@ class BaseTest(unittest.TestCase):
     def test_blog_atom_images(self):
         self.posts[:] = self.all_posts
         controller = self.app.get_controller("BaseController")
-        entry = controller._entry(controller._post("ai-ate-my-ram"))
+        entry = controller._entry(controller._post("ai-made-my-ram-expensive"))
 
         # the images are given their full address, the version for phones
         # included, with none left relative to the website
-        address = "http://localhost:8080/static/images/posts/ai-ate-my-ram/charts/"
+        address = (
+            "http://localhost:8080/static/images/posts/ai-made-my-ram-expensive/charts/"
+        )
         self.assertNotEqual(
             entry["content"].find('srcset="%sprice-changes.phone.svg' % address), -1
         )

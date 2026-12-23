@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Post on the cost of hardware now titled "AI made my RAM expensive, but my hardware better", with an address to match
+* Long titles of the blog posts now split into even lines
 
 ### Fixed
 
