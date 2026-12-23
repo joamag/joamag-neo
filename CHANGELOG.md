@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* New blog post, "AI ate my RAM, but it made my hardware better"
 
 ### Changed
 
@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 * Tables of the blog posts now readable in dark mode
+* Images of the blog posts now shown by every feed reader
 
 ## [1.12.1] - 2026-12-21
 

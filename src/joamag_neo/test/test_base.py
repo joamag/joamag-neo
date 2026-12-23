@@ -21,7 +21,15 @@ class BaseTest(unittest.TestCase):
             "index.html.tpl", mode="simplified narrow center"
         )
 
+        # keeps only the first post of the blog, so that the tests hold
+        # no matter how many posts come after it
+        controller = self.app.get_controller("BaseController")
+        self.posts = sys.modules[controller.__module__].POSTS
+        self.all_posts = list(self.posts)
+        self.posts[:] = self.posts[-1:]
+
     def tearDown(self):
+        self.posts[:] = self.all_posts
         self.app.unload()
 
     def test_index(self):
@@ -729,6 +737,22 @@ class BaseTest(unittest.TestCase):
         self.assertEqual("content" in post, False)
         self.assertEqual("updated" in post, False)
 
+    def test_blog_atom_images(self):
+        self.posts[:] = self.all_posts
+        controller = self.app.get_controller("BaseController")
+        entry = controller._entry(controller._post("ai-ate-my-ram"))
+
+        # the images are given their full address, the version for phones
+        # included, with none left relative to the website
+        address = "http://localhost:8080/static/images/posts/ai-ate-my-ram/charts/"
+        self.assertNotEqual(
+            entry["content"].find('srcset="%sprice-changes.phone.svg' % address), -1
+        )
+        self.assertNotEqual(
+            entry["content"].find('src="%sprice-changes.svg' % address), -1
+        )
+        self.assertEqual(entry["content"].find('="/'), -1)
+
     def test_blog_atom_route(self):
         result = self.app.get("/blog/feed.atom")
 
@@ -1128,6 +1152,31 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             result.find("<h4>21-12-2026 &middot; João Magalhães</h4>"), -1
         )
+
+    def test_blog_post_all(self):
+        self.posts[:] = self.all_posts
+
+        dates = ["-".join(reversed(post["date"].split("-"))) for post in self.all_posts]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+
+        # every post of the blog has its page, its card and the images it
+        # shows, and is carried by the feeds
+        feed = self.app.get("/blog/feed.atom")
+        self.assertEqual(feed.code, 200)
+        self.assertEqual(
+            feed.data.count("<entry>".encode("utf-8")), len(self.all_posts)
+        )
+        for post in self.all_posts:
+            result = self.app.template(
+                "posts/%s.html.tpl" % post["slug"],
+                mode="simplified narrow center",
+                post=post,
+            )
+            self.assertNotEqual(result.find("<h1>%s</h1>" % post["title"]), -1)
+
+            images = re.findall('(?:src|srcset)="(/static/images/posts/[^"?]+)', result)
+            for path in images + ["/static/%s" % post["card"]]:
+                self.assertEqual(self.app.get(path).code, 200)
 
     def test_blog_post_feed(self):
         controller = self.app.get_controller("BaseController")
