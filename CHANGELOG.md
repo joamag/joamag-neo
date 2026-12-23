@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* Titles of the sections of a blog post now link to their own section, to share a link straight to it
+*
 
 ### Changed
 
@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 *
+
+## [1.16.0] - 2026-12-23
+
+### Added
+
+* Titles of the sections of a blog post now link to their own section, to share a link straight to it
 
 ## [1.15.1] - 2026-12-23
 
