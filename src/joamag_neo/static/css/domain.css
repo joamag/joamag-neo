@@ -171,6 +171,14 @@ body.simplified .image-container {
     text-align: center;
 }
 
+body.simplified .blog table {
+    display: table;
+}
+
+body.mobile-s.simplified .blog table {
+    display: block;
+}
+
 body.simplified .links.experience dl > dt {
     line-height: 22px;
 }
