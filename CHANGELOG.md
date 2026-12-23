@@ -13,11 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-* List of blog posts with larger titles, more space and the summary of each post at the end
+*
 
 ### Fixed
 
 *
+
+## [1.15.1] - 2026-12-23
+
+### Changed
+
+* List of blog posts with larger titles, more space and the summary of each post at the end
 
 ## [1.15.0] - 2026-12-23
 
