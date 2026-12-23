@@ -437,6 +437,26 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find("Telegram"), -1)
         self.assertEqual(result.find("FLAN-T5"), -1)
 
+    def test_blog_summary(self):
+        controller = self.app.get_controller("BaseController")
+        post = dict(controller._post("the-return-of-the-maker"))
+        post["summary"] = "Tools & <b>makers</b>"
+        result = self.app.template(
+            "blog.html.tpl", mode="simplified narrow center", posts=[post]
+        )
+
+        # the summary comes between the date and the topics, and is always
+        # escaped, as it is written as plain text
+        self.assertNotEqual(
+            re.search(
+                "4 min read\\s*"
+                '<span class="summary">Tools &amp; &lt;b&gt;makers&lt;/b&gt;</span>'
+                '\\s*<span class="topics">',
+                result,
+            ),
+            None,
+        )
+
     def test_blog_route(self):
         result = self.app.get("/blog")
 
@@ -492,6 +512,9 @@ class BaseTest(unittest.TestCase):
         )
         self.assertEqual(result.find("A draft"), -1)
         self.assertEqual(result.find("/blog/a-draft"), -1)
+
+        # a post with no summary leaves it out, instead of an empty one
+        self.assertEqual(result.count('<span class="summary">'), 1)
 
         # a post with no reading time only shows its date
         self.assertNotEqual(re.search("<time>28-12-2026</time>\\s*</p>", result), None)
@@ -727,7 +750,7 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.count("<entry>"), 1)
         self.assertEqual(result.count("<category "), 4)
         self.assertNotEqual(result.find('<category term="ai" />'), -1)
-        self.assertNotEqual(result.find("<summary>AI is merging the product"), -1)
+        self.assertNotEqual(result.find("<summary>Why the product manager"), -1)
         self.assertNotEqual(
             result.find(
                 '<media:thumbnail url="http://localhost:8080/static/images/cards/'
@@ -940,7 +963,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<dc:creator>João Magalhães</dc:creator>"), -1)
         self.assertEqual(result.count("<category>"), 4)
         self.assertNotEqual(result.find("<category>ai</category>"), -1)
-        self.assertNotEqual(result.find("<description>AI is merging the product"), -1)
+        self.assertNotEqual(result.find("<description>Why the product manager"), -1)
         self.assertNotEqual(result.find("<media:thumbnail "), -1)
 
         # the post is carried in full and escaped, next to its summary
@@ -985,7 +1008,8 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<h1>The return of the maker</h1>"), -1)
         self.assertNotEqual(
             result.find(
-                "<h4>21-12-2026 &middot; João Magalhães &middot; 4 min read</h4>"
+                "<h4>21-12-2026 &middot; João Magalhães &middot; "
+                '<span class="minutes">4 min read</span></h4>'
             ),
             -1,
         )
@@ -998,6 +1022,37 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find("ChatGPT"), -1)
         self.assertEqual(result.find("blog/001/"), -1)
 
+    def test_blog_post_summary(self):
+        controller = self.app.get_controller("BaseController")
+        post = dict(controller._post("the-return-of-the-maker"))
+        post["summary"] = "Tools & <b>makers</b>"
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=post,
+        )
+
+        # the summary is the last thing of the top of the post, after its
+        # topics, and is always escaped, as it is written as plain text
+        self.assertNotEqual(
+            re.search(
+                "</nav>\\s*"
+                '<p class="summary">Tools &amp; &lt;b&gt;makers&lt;/b&gt;</p>'
+                "\\s*</section>",
+                result,
+            ),
+            None,
+        )
+
+        del post["summary"]
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=post,
+        )
+
+        self.assertEqual(result.find('class="summary"'), -1)
+
     def test_blog_post_topics(self):
         controller = self.app.get_controller("BaseController")
         result = self.app.template(
@@ -1008,7 +1063,7 @@ class BaseTest(unittest.TestCase):
 
         self.assertNotEqual(
             re.search(
-                '<h4>21-12-2026 &middot; [^<]*</h4>\\s*<nav class="topics">', result
+                '<h4>21-12-2026 &middot; .*</h4>\\s*<nav class="topics">', result
             ),
             None,
         )
@@ -1088,8 +1143,8 @@ class BaseTest(unittest.TestCase):
         )
         self.assertNotEqual(
             result.find(
-                'name="description" content="AI is merging the product manager, '
-                "the designer and the engineer back into one role, the maker."
+                'name="description" content="Why the product manager, '
+                "the designer and the engineer are becoming one role again"
             ),
             -1,
         )
@@ -1104,7 +1159,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find('property="og:image:height" content="630"'), -1)
         self.assertNotEqual(
             result.find(
-                'name="twitter:image:alt" content="The return of the maker: AI is merging'
+                'name="twitter:image:alt" content="The return of the maker: Why the '
             ),
             -1,
         )

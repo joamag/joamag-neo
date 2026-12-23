@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Summary of each blog post shown in the list of posts and at the top of the post
 
 ### Changed
 
@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+* Title, date and topics of a blog post no longer under the menu on phones
 * Icon of the website no longer blurry on high resolution screens
 
 ## [1.14.0] - 2026-12-23
