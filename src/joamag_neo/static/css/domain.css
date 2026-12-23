@@ -99,7 +99,7 @@ body.simplified .header .topics {
 }
 
 body.simplified .title h1 {
-    text-wrap: balance;
+    text-wrap: pretty;
 }
 
 body.simplified .title .topics {

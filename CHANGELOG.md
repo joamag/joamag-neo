@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Long titles of the blog posts now fill their lines, without leaving a lone word on the last one
 
 ### Fixed
 
