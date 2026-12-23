@@ -13,7 +13,7 @@ POSTS = [
         summary="The same gaming PC now costs 56% more, and memory is to blame. But AI is also helping data centers, home computers and even the NES do more with less.",
         date="23-12-2026",
         minutes=9,
-        topics=["ai", "hardware", "omarchy", "opinion"],
+        topics=["ai", "hardware", "omarchy", "opinion", "ramageddon"],
         card="images/cards/ai-made-my-ram-expensive.png",
         published=True,
     ),
