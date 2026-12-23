@@ -9,16 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [1.14.0] - 2026-12-23
+
+### Added
+
 * Pictures of the two NES demos in the post on the cost of hardware, credited to their authors
 
 ### Changed
 
 * Post on the cost of hardware now titled "AI made my RAM expensive, but my hardware better", with an address to match, the old one leading to it
 * Long titles of the blog posts now split into even lines
-
-### Fixed
-
-*
 
 ## [1.13.1] - 2026-12-23
 
