@@ -98,6 +98,7 @@ body.simplified .header .topics {
     margin: -16px 0px 30px 0px;
 }
 
+body.simplified .blog,
 body.simplified .title h1 {
     text-wrap: pretty;
 }
@@ -184,7 +185,6 @@ body.simplified .blog p.caption {
     font-size: 13px;
     line-height: 20px;
     margin: 8px 0px 28px 0px;
-    text-wrap: balance;
 }
 
 body.simplified .blog p.caption a.simple {
