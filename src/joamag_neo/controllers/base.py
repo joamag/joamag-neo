@@ -8,13 +8,13 @@ import appier
 
 POSTS = [
     dict(
-        slug="ai-ate-my-ram",
-        title="AI ate my RAM, but it made my hardware better",
+        slug="ai-made-my-ram-expensive",
+        title="AI made my RAM expensive, but my hardware better",
         summary="The same gaming PC now costs 56% more, and memory is to blame. But AI is also helping data centers, home computers and even the NES do more with less.",
         date="23-12-2026",
         minutes=9,
         topics=["ai", "hardware", "omarchy", "opinion"],
-        card="images/cards/ai-ate-my-ram.png",
+        card="images/cards/ai-made-my-ram-expensive.png",
         published=True,
     ),
     dict(
