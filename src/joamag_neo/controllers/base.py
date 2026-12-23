@@ -33,6 +33,10 @@ template under the posts directory named after its slug and
 listed under each of its topics, the unpublished ones are only
 reachable in development mode """
 
+MOVED = {"ai-ate-my-ram": "ai-made-my-ram-expensive"}
+""" The slugs that posts used to have, associated with their
+current ones, so that the links to them keep on working """
+
 
 class BaseController(appier.Controller):
     @appier.route("/", "GET")
@@ -67,6 +71,10 @@ class BaseController(appier.Controller):
 
     @appier.route("/blog/<str:slug>", "GET")
     def blog_post(self, slug):
+        if slug in MOVED:
+            return self.redirect(
+                self.url_for("base.blog_post", slug=MOVED[slug]), code=301
+            )
         post = self._post(slug)
         return self.template(
             "posts/%s.html.tpl" % post["slug"],

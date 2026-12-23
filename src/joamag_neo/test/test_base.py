@@ -1280,6 +1280,28 @@ class BaseTest(unittest.TestCase):
             result.data.find("The return of the maker".encode("utf-8")), -1
         )
 
+    def test_blog_post_moved(self):
+        controller = self.app.get_controller("BaseController")
+        moved = sys.modules[controller.__module__].MOVED
+
+        result = self.app.get("/blog/ai-ate-my-ram")
+
+        self.assertEqual(result.code, 301)
+        self.assertEqual(
+            result.headers.get("Location").endswith("/blog/ai-made-my-ram-expensive"),
+            True,
+        )
+
+        # an address that moved always leads to a post that exists, and
+        # is never the one of a post itself, that would not be reachable
+        slugs = [post["slug"] for post in self.all_posts]
+        for slug, target in moved.items():
+            self.assertEqual(target in slugs, True)
+            self.assertEqual(slug in slugs, False)
+
+        result = self.app.get("/blog/ai-ate-my-ram/extra")
+        self.assertEqual(result.code, 404)
+
     def test_blog_post_card(self):
         result = self.app.get("/static/images/cards/the-return-of-the-maker.png")
 
