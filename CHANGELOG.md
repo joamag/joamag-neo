@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-*
+* Icon of the website no longer blurry on high resolution screens
 
 ## [1.14.0] - 2026-12-23
 
