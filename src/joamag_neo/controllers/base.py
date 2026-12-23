@@ -10,7 +10,7 @@ POSTS = [
     dict(
         slug="ai-made-my-ram-expensive",
         title="AI made my RAM expensive, but my hardware better",
-        summary="Data centers are buying up the memory, and the rest of us pay for it. But AI is also helping old servers, home computers and even the NES do more with less.",
+        summary="The same gaming PC now costs 56% more, and memory is to blame. But AI is also helping data centers, home computers and even the NES do more with less.",
         date="23-12-2026",
         minutes=9,
         topics=["ai", "hardware", "omarchy", "opinion", "ramageddon"],
@@ -20,7 +20,7 @@ POSTS = [
     dict(
         slug="the-return-of-the-maker",
         title="The return of the maker",
-        summary="Why the product manager, the designer and the engineer are becoming one role again, and what it means for engineers, PMs and companies.",
+        summary="AI is merging the product manager, the designer and the engineer back into one role, the maker. Why it is happening, and what it means for engineers, PMs and companies.",
         date="21-12-2026",
         minutes=4,
         topics=["ai-processes", "software-development-lifecycle", "opinion", "ai"],

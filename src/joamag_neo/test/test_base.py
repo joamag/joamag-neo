@@ -750,7 +750,7 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.count("<entry>"), 1)
         self.assertEqual(result.count("<category "), 4)
         self.assertNotEqual(result.find('<category term="ai" />'), -1)
-        self.assertNotEqual(result.find("<summary>Why the product manager"), -1)
+        self.assertNotEqual(result.find("<summary>AI is merging the product"), -1)
         self.assertNotEqual(
             result.find(
                 '<media:thumbnail url="http://localhost:8080/static/images/cards/'
@@ -963,7 +963,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<dc:creator>João Magalhães</dc:creator>"), -1)
         self.assertEqual(result.count("<category>"), 4)
         self.assertNotEqual(result.find("<category>ai</category>"), -1)
-        self.assertNotEqual(result.find("<description>Why the product manager"), -1)
+        self.assertNotEqual(result.find("<description>AI is merging the product"), -1)
         self.assertNotEqual(result.find("<media:thumbnail "), -1)
 
         # the post is carried in full and escaped, next to its summary
@@ -1145,8 +1145,8 @@ class BaseTest(unittest.TestCase):
         )
         self.assertNotEqual(
             result.find(
-                'name="description" content="Why the product manager, '
-                "the designer and the engineer are becoming one role again"
+                'name="description" content="AI is merging the product manager, '
+                "the designer and the engineer back into one role, the maker."
             ),
             -1,
         )
@@ -1161,7 +1161,7 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find('property="og:image:height" content="630"'), -1)
         self.assertNotEqual(
             result.find(
-                'name="twitter:image:alt" content="The return of the maker: Why the '
+                'name="twitter:image:alt" content="The return of the maker: AI is merging'
             ),
             -1,
         )
