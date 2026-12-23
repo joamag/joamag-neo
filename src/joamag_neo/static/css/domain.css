@@ -103,11 +103,20 @@ body.simplified .title h1 {
     text-wrap: pretty;
 }
 
+body.simplified .blog .highlight > a.simple {
+    font-size: 18px;
+}
+
+body.simplified .blog .details {
+    display: block;
+    margin-top: 8px;
+}
+
 body.simplified .blog .summary {
     color: #767676;
     display: block;
     line-height: 24px;
-    margin: 2px 0px 2px 0px;
+    margin: 10px 0px 2px 0px;
 }
 
 body.simplified .title .summary {

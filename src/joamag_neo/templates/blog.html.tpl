@@ -40,16 +40,18 @@
         {% for post in posts %}
             <p class="highlight">
                 <a class="simple" href="{{ url_for('base.blog_post', slug = post.slug) }}">{{ post.title }}</a><br/>
-                <time>{{ post.date }}</time>{% if post.minutes %} &middot; {{ post.minutes }} min read{% endif %}
+                <span class="details">
+                    <time>{{ post.date }}</time>{% if post.minutes %} &middot; {{ post.minutes }} min read{% endif %}
+                    {% if post.topics %}
+                        <span class="topics">
+                            {% for tag in post.topics %}
+                                <a class="topic {% if tag == topic %}active{% endif %}" href="{{ url_for('base.blog', topic = tag) }}">#{{ tag }}</a>
+                            {% endfor %}
+                        </span>
+                    {% endif %}
+                </span>
                 {% if post.summary %}
                     <span class="summary">{{ post.summary }}</span>
-                {% endif %}
-                {% if post.topics %}
-                    <span class="topics">
-                        {% for tag in post.topics %}
-                            <a class="topic {% if tag == topic %}active{% endif %}" href="{{ url_for('base.blog', topic = tag) }}">#{{ tag }}</a>
-                        {% endfor %}
-                    </span>
                 {% endif %}
             </p>
         {% endfor %}

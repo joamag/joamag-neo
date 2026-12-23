@@ -497,7 +497,9 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.count('<span class="summary">'), 1)
 
         # a post with no reading time only shows its date
-        self.assertNotEqual(re.search("<time>28-12-2026</time>\\s*</p>", result), None)
+        self.assertNotEqual(
+            re.search("<time>28-12-2026</time>\\s*</span>\\s*</p>", result), None
+        )
         self.assertEqual(result.count("min read"), 1)
 
     def test_blog_summary(self):
@@ -508,13 +510,14 @@ class BaseTest(unittest.TestCase):
             "blog.html.tpl", mode="simplified narrow center", posts=[post]
         )
 
-        # the summary comes between the date and the topics, and is always
-        # escaped, as it is written as plain text
+        # the summary is the last thing of the post, after its date and its
+        # topics, and is always escaped, as it is written as plain text
         self.assertNotEqual(
             re.search(
-                "4 min read\\s*"
+                '4 min read\\s*<span class="topics">(\\s*<a [^>]*>[^<]*</a>)+\\s*</span>'
+                "\\s*</span>\\s*"
                 '<span class="summary">Tools &amp; &lt;b&gt;makers&lt;/b&gt;</span>'
-                '\\s*<span class="topics">',
+                "\\s*</p>",
                 result,
             ),
             None,
