@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Titles and texts of the blog now avoid leaving a lone word on their last line
 
 ### Fixed
 
