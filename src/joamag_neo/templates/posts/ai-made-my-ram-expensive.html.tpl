@@ -155,9 +155,17 @@
         <p>
             A friend of mine, Tiago Silva, <a class="simple" href="https://x.com/tiagosilva/status/2133255571201466494" target="_blank" rel="noopener">asked an AI model</a> for a 64KB demo for a modern Mac, and then had it ported to seven older machines, the NES among them. One prompt for each.
         </p>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename = 'images/posts/ai-made-my-ram-expensive/syzygy-mac-nes.jpg') }}" alt="The title screen of the same demo on two machines: a detailed solar eclipse over glowing mountains on the Mac, and the same eclipse drawn with a few flat colors and large pixels on the NES" />
+            <p class="caption">Syzygy on a Mac, on the left, and on an emulated NES, on the right. By <a class="simple" href="https://demolab.tsilva.eu/syzygy/nes" target="_blank" rel="noopener">Tiago Silva</a>.</p>
+        </div>
         <p>
             Then there’s <a class="simple" href="https://www.bxfoundry.com/bx3d/" target="_blank" rel="noopener">BX3D</a>, an early prototype of a 3D engine for the NES. Benj Edwards designed it, and an AI model wrote all the code of the demo: a small island in the style of Super Mario 64, where you can run around and turn the camera. It runs on the original console, with nothing but a cartridge chip from 1990 to help.
         </p>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename = 'images/posts/ai-made-my-ram-expensive/bx3d-river-fork.jpg') }}" alt="An old JVC television showing a gnome with a red cap running over a green island surrounded by blue water, seen in 3D" />
+            <p class="caption">Oblo at River Fork, the demo of BX3D, on a real NES. Photo by <a class="simple" href="https://www.bxfoundry.com/bx3d/" target="_blank" rel="noopener">Benj Edwards, BX Foundry</a>.</p>
+        </div>
         <p>
             The trick is to do the hard work in advance. The island is drawn beforehand from 32 angles, and all of them share the same tiny tiles. Reuse what you have and need less, in a console from the 80s.
         </p>

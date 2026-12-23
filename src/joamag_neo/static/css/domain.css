@@ -175,6 +175,23 @@ body.simplified .image-container {
     text-align: center;
 }
 
+body.simplified .image-container img {
+    max-width: 100%;
+}
+
+body.simplified .blog p.caption {
+    color: #767676;
+    font-size: 13px;
+    line-height: 20px;
+    margin: 8px 0px 28px 0px;
+    text-wrap: balance;
+}
+
+body.simplified .blog p.caption a.simple {
+    border-bottom-color: #767676;
+    color: #767676;
+}
+
 body.simplified .blog table {
     display: table;
 }
@@ -385,6 +402,12 @@ body.simplified .footer-container .social svg {
     body.simplified .header a.simple:hover {
         border-bottom: 1px solid #ffffff;
         color: #ffffff;
+    }
+
+    body.simplified .blog p.caption,
+    body.simplified .blog p.caption a.simple {
+        border-bottom-color: #b3b3b3;
+        color: #b3b3b3;
     }
 
     body.simplified .topics a.topic {

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Pictures of the two NES demos in the post on the cost of hardware, credited to their authors
 
 ### Changed
 
