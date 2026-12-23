@@ -102,6 +102,9 @@
             The servers you were already renting kept their price in June, as long as you didn’t resize them. So the best deal at Hetzner is now the server you already have.
         </p>
         <p>
+            I have an old one there, and AI is constantly squeezing more out of it. On a schedule, it goes through the services that are running, looks at the RAM and the CPU each one uses, and optimizes what it finds. The same old hardware now runs way more services than before, and runs them way better.
+        </p>
+        <p>
             Hetzner didn’t cause the shortage. You’d think the companies that did would be immune to it. They aren’t, and what they do about it falls into three approaches.
         </p>
         <p>
