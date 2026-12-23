@@ -9,7 +9,7 @@
         <p>
             It takes, but it also gives. I wanted to see how much of each.
         </p>
-        <h2>The bill of materials</h2>
+        <h2 id="the-bill-of-materials">The bill of materials</h2>
         <p>
             I put together one mid-range gaming PC from the parts in the Tom’s Hardware build guide, once at its <a class="simple" href="https://web.archive.org/web/20251007095538/https://www.tomshardware.com/best-picks/best-pc-builds-gaming" target="_blank" rel="noopener">June 2025</a> prices and once at its <a class="simple" href="https://www.tomshardware.com/best-picks/best-pc-builds-gaming" target="_blank" rel="noopener">November 2026</a> ones.
         </p>
@@ -94,7 +94,7 @@
         <p>
             It may not be over. TrendForce <a class="simple" href="https://www.trendforce.com/presscenter/news/20260930-13258.html" target="_blank" rel="noopener">expected</a> memory contract prices to rise another 10% to 15% in the last quarter of 2026, and warned that the supply for PCs could shrink in 2027, as more of it moves to servers.
         </p>
-        <h2>The data centers feel it too</h2>
+        <h2 id="the-data-centers-feel-it-too">The data centers feel it too</h2>
         <p>
             It isn’t only the PC under the desk. Most of my servers live at Hetzner, a German host known for being cheap, and prices there exploded. After <a class="simple" href="https://www.hetzner.com/pressroom/statement-price-adjustment/" target="_blank" rel="noopener">a first increase in April</a>, new cloud servers in Europe went up <a class="simple" href="https://web.archive.org/web/20261022142746/https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/" target="_blank" rel="noopener">between 30% and 175% in June</a>. The smallest one with dedicated cores went from €15.99 to €42.99 a month, 169% more (2.7x).
         </p>
@@ -119,7 +119,7 @@
         <p>
             None of these needs a new factory. They all get more out of chips that already exist, and the same three approaches work at home.
         </p>
-        <h2>The computer that tunes itself</h2>
+        <h2 id="the-computer-that-tunes-itself">The computer that tunes itself</h2>
         <p>
             My PC runs <a class="simple" href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a>, a Linux distribution that comes with opinions. One of them is that you shouldn’t have to tune it.
         </p>
@@ -132,7 +132,7 @@
         <p>
             It isn’t magic, and it won’t turn 16GB into 32GB. But an operating system that sets itself up, and then explains itself to the AI that will tune it further, is not the one I grew up with.
         </p>
-        <h2>The 39GB icon</h2>
+        <h2 id="the-39gb-icon">The 39GB icon</h2>
         <p>
             I’m not one to throw stones, though. I vibe coded a file manager for Omarchy, and it had a bug: the little icon that follows the mouse when you drag a file could double in size every time I went from one type of file to another.
         </p>
@@ -148,7 +148,7 @@
         <p>
             Nobody used to spend a day saving 77MB on a few widgets, because the day cost more than the memory. Now the day is cheap and the memory isn’t.
         </p>
-        <h2>Meanwhile, on the NES</h2>
+        <h2 id="meanwhile-on-the-nes">Meanwhile, on the NES</h2>
         <p>
             If you want to see how little a computer really needs, look at the machines that never had much. The NES had an 8-bit processor running at 1.79MHz and 2KB of RAM. AI is giving old consoles and old hardware like it a second life, and bringing a lot of joy to the makers and tinkerers who never let go of them.
         </p>
@@ -169,7 +169,7 @@
         <p>
             The trick is to do the hard work in advance. The island is drawn beforehand from 32 angles, and all of them share the same tiny tiles. Reuse what you have and need less, in a console from the 80s.
         </p>
-        <h2>So, who wins?</h2>
+        <h2 id="so-who-wins">So, who wins?</h2>
         <p>
             For decades, the cheapest fix for slow software was next year’s computer. Memory kept getting cheaper, so wasting it made sense.
         </p>
