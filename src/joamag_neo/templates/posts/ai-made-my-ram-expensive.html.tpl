@@ -150,7 +150,7 @@
         </p>
         <h2>Meanwhile, on the NES</h2>
         <p>
-            If you want to see how little a computer really needs, look at the machines that never had much. The NES had an 8-bit processor running at 1.79MHz and 2KB of RAM, and AI is giving it a second life.
+            If you want to see how little a computer really needs, look at the machines that never had much. The NES had an 8-bit processor running at 1.79MHz and 2KB of RAM. AI is giving old consoles and old hardware like it a second life, and bringing a lot of joy to the makers and tinkerers who never let go of them.
         </p>
         <p>
             A friend of mine, Tiago Silva, <a class="simple" href="https://x.com/tiagosilva/status/2133255571201466494" target="_blank" rel="noopener">asked an AI model</a> for a 64KB demo for a modern Mac, and then had it <a class="simple" href="https://demolab.tsilva.eu/syzygy/nes" target="_blank" rel="noopener">ported to eight older machines</a>, the NES among them. One prompt for each.

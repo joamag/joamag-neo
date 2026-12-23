@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * Titles and texts of the blog now avoid leaving a lone word on their last line
+* Post on the cost of hardware also listed under the RAMageddon topic, and with more on the second life of old consoles
 
 ### Fixed
 
