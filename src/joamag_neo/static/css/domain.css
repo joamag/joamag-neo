@@ -311,6 +311,19 @@ body.simplified .footer-container .social svg {
         color: #ffffff;
     }
 
+    table tr {
+        border-top: 1px solid #474747;
+    }
+
+    table td,
+    table th {
+        border: 1px solid #474747;
+    }
+
+    table tr:nth-child(2n) {
+        background-color: #2d2d2d;
+    }
+
     dl > dt {
         color: #f0f0f0;
     }
