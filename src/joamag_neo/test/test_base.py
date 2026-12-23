@@ -493,9 +493,32 @@ class BaseTest(unittest.TestCase):
         self.assertEqual(result.find("A draft"), -1)
         self.assertEqual(result.find("/blog/a-draft"), -1)
 
+        # a post with no summary leaves it out, instead of an empty one
+        self.assertEqual(result.count('<span class="summary">'), 1)
+
         # a post with no reading time only shows its date
         self.assertNotEqual(re.search("<time>28-12-2026</time>\\s*</p>", result), None)
         self.assertEqual(result.count("min read"), 1)
+
+    def test_blog_summary(self):
+        controller = self.app.get_controller("BaseController")
+        post = dict(controller._post("the-return-of-the-maker"))
+        post["summary"] = "Tools & <b>makers</b>"
+        result = self.app.template(
+            "blog.html.tpl", mode="simplified narrow center", posts=[post]
+        )
+
+        # the summary comes between the date and the topics, and is always
+        # escaped, as it is written as plain text
+        self.assertNotEqual(
+            re.search(
+                "4 min read\\s*"
+                '<span class="summary">Tools &amp; &lt;b&gt;makers&lt;/b&gt;</span>'
+                '\\s*<span class="topics">',
+                result,
+            ),
+            None,
+        )
 
     def test_blog_topics(self):
         controller = self.app.get_controller("BaseController")
@@ -985,7 +1008,8 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(result.find("<h1>The return of the maker</h1>"), -1)
         self.assertNotEqual(
             result.find(
-                "<h4>21-12-2026 &middot; João Magalhães &middot; 4 min read</h4>"
+                "<h4>21-12-2026 &middot; João Magalhães &middot; "
+                '<span class="minutes">4 min read</span></h4>'
             ),
             -1,
         )
@@ -1008,7 +1032,9 @@ class BaseTest(unittest.TestCase):
 
         self.assertNotEqual(
             re.search(
-                '<h4>21-12-2026 &middot; [^<]*</h4>\\s*<nav class="topics">', result
+                '<h4>21-12-2026 &middot; [^<]*<span class="minutes">4 min read</span>'
+                '</h4>\\s*<nav class="topics">',
+                result,
             ),
             None,
         )
@@ -1062,6 +1088,37 @@ class BaseTest(unittest.TestCase):
         self.assertNotEqual(
             result.find('name="keywords" content="software development,'), -1
         )
+
+    def test_blog_post_summary(self):
+        controller = self.app.get_controller("BaseController")
+        post = dict(controller._post("the-return-of-the-maker"))
+        post["summary"] = "Tools & <b>makers</b>"
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=post,
+        )
+
+        # the summary is the last thing of the top of the post, after its
+        # topics, and is always escaped, as it is written as plain text
+        self.assertNotEqual(
+            re.search(
+                "</nav>\\s*"
+                '<p class="summary">Tools &amp; &lt;b&gt;makers&lt;/b&gt;</p>'
+                "\\s*</section>",
+                result,
+            ),
+            None,
+        )
+
+        del post["summary"]
+        result = self.app.template(
+            "posts/the-return-of-the-maker.html.tpl",
+            mode="simplified narrow center",
+            post=post,
+        )
+
+        self.assertEqual(result.find('class="summary"'), -1)
 
     def test_blog_post_metadata(self):
         controller = self.app.get_controller("BaseController")
