@@ -154,6 +154,12 @@ body.simplified .title .topics {
 
 body.simplified .topics a.topic {
     color: #767676;
+    transition: none;
+    -o-transition: none;
+    -ms-transition: none;
+    -moz-transition: none;
+    -khtml-transition: none;
+    -webkit-transition: none;
     white-space: nowrap;
 }
 
@@ -487,6 +493,7 @@ body.simplified .footer-container .social svg {
     }
 
     body.simplified .topics a.topic:hover {
+        border-bottom: none;
         color: #ffffff;
     }
 

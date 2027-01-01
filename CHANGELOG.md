@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-*
+* Topics of the blog no longer animate or shift the page when hovered
 
 ## [1.16.0] - 2026-12-23
 
